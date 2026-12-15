@@ -192,6 +192,13 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
 #cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
 .nav-in{max-width:1664px;margin:0 auto}
 /* layout:end */
+/* flex:start */
+#cv .band .row{flex-wrap:nowrap}
+#cv .band .row > .col{flex:1 1 var(--b,260px);min-width:220px;max-width:var(--mx,460px)}
+#cv .band .row > .col.fx-dc{flex:0 0 var(--b,250px);min-width:0;max-width:none}
+#cv .band .row > .col.fx-stack{flex:1 1 480px;min-width:360px;max-width:560px;align-items:stretch}
+#cv .band .row > .col.fx-stack > .nd{width:auto}
+/* flex:end */
 </style>
 </head>
 <body>
@@ -243,13 +250,13 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">1</span><h2>A lead messages us</h2><p>A WhatsApp message arrives and Odoo keeps it on the lead.</p></div>
     <div class="row">
-      <div class="col"><div class="nd key" id="r1" style="width:360px">
+      <div class="col" style="--b:360px"><div class="nd key" id="r1">
         <p class="k">Start</p><p class="st"><span class="pill p-gap">Needs our number in Odoo</span></p><h3>A lead messages us first</h3>
         <ul>
           <li><i>1</i>From the "WhatsApp us" button on technext.asia</li><li><i>2</i>From a catalog card</li><li><i>3</i>From a forwarded message</li>
         </ul>
       </div></div>
-      <div class="col"><div class="nd" id="r2" style="width:380px">
+      <div class="col" style="--b:380px"><div class="nd" id="r2">
         <p class="k">Odoo · CRM</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Odoo keeps it on the lead</h3>
         <p>A new number creates a lead in Odoo CRM. A reply within 24 hours of their message needs no template.</p>
       </div></div>
@@ -260,11 +267,11 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">2</span><h2>AI reads</h2><p>The message and the Odoo lead, before it writes a word.</p></div>
     <div class="row">
-      <div class="col"><div class="nd key" id="a1" style="width:300px">
+      <div class="col" style="--b:300px"><div class="nd key" id="a1">
         <p class="k">AI · step 1</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Reads the message</h3>
         <p>What the lead wrote, in their own words.</p>
       </div></div>
-      <div class="col"><div class="nd key" id="a2" style="width:560px">
+      <div class="col" style="--b:460px;--mx:600px"><div class="nd key" id="a2">
         <p class="k">AI · step 2</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Reads the Odoo lead</h3>
         <table class="tb">
           <tr><th>Need tag</th><td>CAS/CBA, e-invoicing, BIR reports, or accounting firm</td></tr>
@@ -280,19 +287,19 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">3</span><h2>AI reasons</h2><p>Four questions it answers, in order, before it replies.</p></div>
     <div class="row">
-      <div class="col"><div class="nd key" id="c1" style="width:270px">
+      <div class="col" style="--b:270px"><div class="nd key" id="c1">
         <p class="k">Question 1</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>What is the lead really asking?</h3>
         <p>Past the words, to what they want to know or do.</p>
       </div></div>
-      <div class="col"><div class="nd key" id="c2" style="width:270px">
+      <div class="col" style="--b:270px"><div class="nd key" id="c2">
         <p class="k">Question 2</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>What is their main problem?</h3>
         <p>Worked out from the message and the Odoo record together.</p>
       </div></div>
-      <div class="col"><div class="nd key" id="c3" style="width:290px">
+      <div class="col" style="--b:290px"><div class="nd key" id="c3">
         <p class="k">Question 3</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Is the answer in the approved answer bank?</h3>
         <p>Only approved facts. If it is not in the bank, the AI says so and hands over.</p>
       </div></div>
-      <div class="col"><div class="nd key" id="c4" style="width:290px">
+      <div class="col" style="--b:290px"><div class="nd key" id="c4">
         <p class="k">Question 4</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>How sure is it?</h3>
         <ul>
           <li><i>Sure</i>It answers</li>
@@ -306,16 +313,16 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">4</span><h2>Reply types</h2><p>The AI picks one type, then follows that path.</p></div>
     <div class="row" style="gap:70px">
-      <div class="col"><div class="nd dc" id="d1" style="width:250px">
+      <div class="col fx-dc" style="--b:250px"><div class="nd dc" id="d1">
         <p class="k">AI · decision</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>What kind of message is this?</h3>
         <p>It picks one type from what the lead wrote and what Odoo shows.</p>
       </div></div>
-      <div class="col" style="gap:22px">
-        <div class="nd key" id="t1" style="width:640px">
+      <div class="col fx-stack" style="gap:22px">
+        <div class="nd key" id="t1">
           <p class="k">Type 1 · A question the answer bank covers</p><p class="st"><span class="pill p-gap">Not built</span></p>
           <p>The AI answers from approved facts in 2 to 4 short lines, then asks one question back.</p>
         </div>
-        <div class="nd key" id="t2" style="width:640px">
+        <div class="nd key" id="t2">
           <p class="k">Type 2 · Help with their set-up</p><p class="st"><span class="pill p-gap">Not built</span></p>
           <p>The AI asks 4 set-up questions, one at a time, in plain words. Each answer is saved on the lead. It skips what Odoo already knows.</p>
           <ul>
@@ -325,11 +332,11 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
             <li><i>4</i>Where are you with BIR: CAS / CBA registered, applying or not started?</li>
           </ul>
         </div>
-        <div class="nd" id="t3" style="width:640px">
+        <div class="nd" id="t3">
           <p class="k">Type 3 · Has given their set-up</p><p class="st"><span class="pill p-gap">Not built</span></p>
           <p>The AI sums it up in 3 lines, saves the summary on the lead and sends the booking link.</p>
         </div>
-        <div class="nd side" id="t4" style="width:640px">
+        <div class="nd side" id="t4">
           <p class="k">Type 4 · Hand over to Sales</p><p class="st"><span class="pill p-gap">Not built</span></p>
           <p><b>When:</b> price or scope, a complaint, the lead asks for a person, or the AI is unsure.</p>
           <p><b>Sales</b> gets an Odoo To-Do with the chat attached. <b>The lead</b> is told a person will follow up, and after hours: "Thanks, someone from our team will message you first thing tomorrow."</p>
@@ -342,7 +349,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">5</span><h2>How the AI writes</h2><p>The rules for every reply it drafts.</p></div>
     <div class="row">
-      <div class="col"><div class="nd key" id="w1" style="width:420px">
+      <div class="col" style="--b:420px"><div class="nd key" id="w1">
         <p class="k">Style</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Short and plain</h3>
         <ul>
           <li><i>1</i>Uses the lead's first name</li>
@@ -351,7 +358,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
           <li><i>4</i>English UK, at most one emoji, none in a serious answer</li>
         </ul>
       </div></div>
-      <div class="col"><div class="nd key" id="w2" style="width:480px">
+      <div class="col" style="--b:460px"><div class="nd key" id="w2">
         <p class="k">Limits</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>What it never does</h3>
         <ul>
           <li><i>1</i>Signs as "TechNext team", and never claims to be a person</li>
@@ -366,15 +373,15 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">6</span><h2>Safety and approval</h2><p>Sales checks first. Self-sending only after the owner's go.</p></div>
     <div class="row" style="gap:170px">
-      <div class="col"><div class="nd key" id="s1" style="width:300px">
+      <div class="col" style="--b:300px"><div class="nd key" id="s1">
         <p class="k">First 30 days</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>AI drafts, Sales taps Send</h3>
         <p>The draft waits in Odoo. Sales approves each reply before it is sent.</p>
       </div></div>
-      <div class="col"><div class="nd key" id="s2" style="width:320px">
+      <div class="col" style="--b:320px"><div class="nd key" id="s2">
         <p class="k">After that</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Safe answers send on their own</h3>
         <p>Only after the owner's go.</p>
       </div></div>
-      <div class="col"><div class="nd odoo" id="s3" style="width:280px">
+      <div class="col" style="--b:280px"><div class="nd odoo" id="s3">
         <p class="k">Inside <em>odoo</em></p><p class="st"><span class="pill p-gap">Not built</span></p>
         <p>What the AI learns is saved on the lead.</p>
       </div></div>
@@ -385,16 +392,16 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <section class="band">
     <div class="bl"><span class="n">7</span><h2>After the reply</h2><p>Where the lead goes next.</p></div>
     <div class="row" style="gap:70px">
-      <div class="col"><div class="nd dc" id="e0" style="width:250px">
+      <div class="col fx-dc" style="--b:250px"><div class="nd dc" id="e0">
         <p class="k">Decision</p><h3>Did the lead book?</h3>
         <p>One of two paths.</p>
       </div></div>
-      <div class="col" style="gap:22px">
-        <div class="nd key" id="e1" style="width:560px">
+      <div class="col fx-stack" style="gap:22px">
+        <div class="nd key" id="e1">
           <p class="k">Booked</p><p class="st"><span class="pill p-live">Live in Odoo today</span></p><h3>15-minute call</h3>
           <p>It starts from the AI summary, so the lead is not asked the same questions again.</p>
         </div>
-        <div class="nd" id="e2" style="width:560px">
+        <div class="nd" id="e2">
           <p class="k">Not booked</p><p class="st"><span class="pill p-gap">Not built</span></p><h3>Sales owns the lead</h3>
         </div>
       </div>

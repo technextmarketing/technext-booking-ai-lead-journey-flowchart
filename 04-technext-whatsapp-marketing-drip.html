@@ -49,7 +49,10 @@ b,strong{color:var(--ink);font-weight:600}
 .p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
 .nd .st{margin:0 0 8px}
 .nd .ft b{font-weight:600}
-.row.g5{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:30px 72px;align-items:start;max-width:1620px}
+.tr{display:flex;gap:72px;align-items:flex-start}
+.nt{display:flex;gap:72px;align-items:flex-start;flex:1 1 auto;min-width:0}
+.nt .nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.bk{flex:0 0 300px;width:300px;margin-left:auto;display:flex;flex-direction:column;gap:30px}
 .nd.wide{max-width:1380px}
 .tb.big{margin-top:0;font-size:12.5px}
 .tb.big thead th{font:700 10.5px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:2px 16px 8px 0;white-space:normal}
@@ -235,7 +238,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
     <div>
       <p class="eb">Plan · WhatsApp · Marketing drip</p>
       <h1>WhatsApp marketing drip: <span class="hl">materials that keep the conversation warm</span></h1>
-      <p class="lede">Scheduled WhatsApp messages that tell the lead we are here and send them useful material. Runs next to the <a href="02-technext-email-automated-template.html">email nurture flow</a>, never on the same day. Five short messages in 14 days (day 0, 2, 6, 10 and 13), then a drip image or a short video once a month, for up to 6 months. A reply stops the drip and goes to Sales.</p>
+      <p class="lede">Scheduled WhatsApp messages that tell the lead we are here and send them useful material. Runs next to the <a href="02-technext-email-automated-template.html">email nurture flow</a> (emails on days 1, 3 and 5), never on the same day. Up to three short messages in the first 5 days (day 0, 2 and 4), then a drip image or a short video once a month, for up to 6 months. A reply stops the drip and goes to Sales.</p>
       <p class="lede"><b>Plan only: nothing is set up and no WhatsApp message is sent from this flow yet.</b> The Odoo WhatsApp app is installed on technext.odoo.com, but only Odoo's demo account is connected. Our WhatsApp Business number, Meta-approved message templates and an opt-in line on the forms come first (the five gaps below). Click any box to follow its wires.</p>
     </div>
   </header>
@@ -253,110 +256,102 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
 
   <section class="band">
     <div class="bl"><span class="n">1</span><h2>A lead comes in</h2><p>A new lead with a mobile number starts the timed track. A booking takes the lead off it.</p></div>
-    <div class="row g5">
-<div class="nd key" id="newlead" style="grid-column:1">
-  <p class="k">Trigger</p><div class="st"><em class="pill p-live">Happens today</em></div><h3>New lead in Odoo with a mobile number</h3><p>Web form, booking page, referral or a lead Sales adds. Starts the WhatsApp track on any day.</p><ul><li>Mobile: the web form and booking page already ask for it (required)</li><li>Not in the flow: spam, "Not a prospect", won deals, team and test numbers</li><li>Same lead is in the email nurture flow: WhatsApp never goes out on an email day</li></ul>
+    <div class="tr"><div class="nt">
+<div class="nd key" id="newlead">
+  <p class="k">Trigger</p><div class="st"><em class="pill p-live">Happens today</em></div><h3>New lead in Odoo with a mobile number</h3><p>Web form, booking page, referral or a lead Sales adds. Starts the WhatsApp track on any day.</p><ul><li>Mobile: the web form and booking page already ask for it (required)</li><li>Not in the flow: spam, "Not a prospect", won deals, team and test numbers</li><li>Same lead is in the email nurture flow: WhatsApp never goes out on an email day (1, 3, 5)</li></ul>
 </div>
-<div class="nd key" id="booking" style="grid-column:5">
+    </div><div class="bk">
+<div class="nd key" id="booking">
   <p class="k">Trigger</p><div class="st"><em class="pill p-live">Live</em></div><h3>Books a 15-minute call</h3><p>technext.odoo.com/appointment/2, from any message link. Leaves the timed messages.</p><ul><li>One CRM opportunity per booking (rule 15, live)</li><li>Timed WhatsApp messages stop; booking messages take over</li></ul>
 </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="band">
     <div class="bl"><span class="n">2</span><h2>Day 0</h2><p>Check opt-in, then say hello if the sales call was not answered. A reply stops the drip.</p></div>
-    <div class="row g5">
-<div class="nd warn" id="optin" style="grid-column:1">
-  <p class="k">Odoo · before every message</p><div class="st"><em class="pill p-gap">Not built</em></div><h3>Opt-in + stop check</h3><p>Before every message: did they agree to WhatsApp? Have they replied, booked or said stop?</p><ul><li>Opt-in: a tick box "OK to message me on WhatsApp" on the web form and booking page (to add)</li><li>No opt-in: email only</li><li>Stops for good: STOP, reply 3, "not interested", blocked, or the number is not on WhatsApp</li><li>Pauses: they reply, they book, or Sales moves them to Discovery</li></ul><p class="ft">Next step: add the opt-in line to both forms, then this filter in the Odoo campaign.</p>
+    <div class="tr"><div class="nt">
+<div class="nd warn" id="optin">
+  <p class="k">Odoo · before every message</p><div class="st"><em class="pill p-gap">Not built</em></div><h3>Opt-in + stop check</h3><p>Before every message: did they agree to WhatsApp? Have they replied, booked or said stop?</p><ul><li>Opt-in: a tick box "OK to message me on WhatsApp" on the web form and booking page (to add)</li><li>No opt-in: email only</li><li>Stops for good: STOP, 3 on the email day 5 letter, "not interested", blocked, or the number is not on WhatsApp</li><li>Pauses: they reply, they book, or Sales moves them to Discovery</li></ul><p class="ft">Next step: add the opt-in line to both forms, then this filter in the Odoo campaign.</p>
 </div>
-<div class="nd " id="hello" style="grid-column:2">
+<div class="nd " id="hello">
   <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>Day 0 · Hello after the call</h3><p>Only if the sales call isn't answered. A short, friendly note with the booking link.</p><ul><li>Sales calls first (rule 2, live). The hello goes out only if nobody picks up</li><li>Text: in "The messages" below</li><li>Meta template: Utility, a follow-up on their own enquiry</li></ul><p class="ft">Next step: send the text to Meta for approval once our number is connected.</p>
 </div>
-<div class="nd side" id="reply" style="grid-column:3">
-  <p class="k">Pause</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>A reply stops the drip</h3><p>Any reply from the lead ends the timed messages. The chat goes to Sales; how replies are answered is on the AI Response page.</p><ul><li>Never two unanswered messages within 3 days</li><li>Replying 2 on day 13 is the one case that carries on, with the monthly message</li></ul>
+<div class="nd side" id="reply">
+  <p class="k">Pause</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>A reply stops the drip</h3><p>Any reply from the lead ends the timed messages. The chat goes to Sales; how replies are answered is on the AI Response page.</p><ul><li>The reply 1, 2 or 3 choice is not here: it sits in the email's day 5 letter</li></ul>
 </div>
-    </div>
+    </div><div class="bk"></div></div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">3</span><h2>Days 2 to 6</h2><p>A catalog card, then a drip image. Only if there is no reply and no booking.</p></div>
-    <div class="row g5">
-<div class="nd " id="card" style="grid-column:1">
+    <div class="bl"><span class="n">3</span><h2>Day 2 and day 4</h2><p>A catalog card, then a drip image, on the days between the emails. Only if there is no reply and no booking. Booked leads get their confirmation.</p></div>
+    <div class="tr"><div class="nt">
+<div class="nd " id="card">
   <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Cards ready</em></div><h3>Day 2 · Catalog card for their need</h3><p>One card from the WhatsApp catalog that matches their problem, with two lines of text.</p><ul><li>E-invoicing: card 02 · CAS / CBA: card 03 · BIR forms: card 04</li><li>Audit records: card 05 · Odoo: card 06 or 07 · Not sure: card 00</li><li>Folder: 15. TechNext WhatsApp Catalog</li><li>Meta template: Marketing, image header</li></ul>
 </div>
-<div class="nd " id="drip" style="grid-column:2">
-  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Images ready</em></div><h3>Day 6 · Drip image</h3><p>One drip post on their topic. Useful to look at, not an ad.</p><ul><li>From the approved 3:4 BIR posts and Drip Studio drips that match the need tag</li><li>Evergreen only: no deadline dates or month words</li><li>Never the same image twice to one lead</li><li>Meta template: Marketing, image header</li></ul>
+<div class="nd " id="drip">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Images ready</em></div><h3>Day 4 · Drip image</h3><p>One drip post on their topic. Useful to look at, not an ad.</p><ul><li>From the approved 3:4 BIR posts and Drip Studio drips that match the need tag</li><li>Evergreen only: no deadline dates or month words</li><li>Never the same image twice to one lead</li><li>Meta template: Marketing, image header</li></ul>
 </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="bl"><span class="n">4</span><h2>Days 10 to 13</h2><p>A short video and the reply 1, 2 or 3 check-in. Booked leads get their confirmation.</p></div>
-    <div class="row g5">
-<div class="nd " id="video" style="grid-column:1">
-  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Videos ready · compress</em></div><h3>Day 10 · Short video</h3><p>Under a minute, on their topic, played right in the chat.</p><ul><li>CAS / CBA: BIR CAS reel 9:16 (0:46, 17.2 MB: compress under 16 MB, the WhatsApp limit)</li><li>Odoo / process: Social Reels 29, 30, 33 · Reports: reel 38 month-end</li><li>Not sure: intro film v2 with captions. No e-invoicing video yet: send a second drip image</li><li>Folder: 39. TechNext Videos (All)</li></ul>
-</div>
-<div class="nd key" id="checkin" style="grid-column:2">
-  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>Day 13 · Reply 1, 2 or 3</h3><p>A polite last check: 1 = book a call, 2 = later, 3 = close my file.</p><ul><li>1: booking link + Sales To-Do</li><li>2 or no reply: monthly image or video</li><li>3: closed, no more WhatsApp</li><li>Day 13, so it never lands on the same day as the day 14 email</li></ul>
-</div>
-<div class="nd warn" id="confirm" style="grid-column:5">
+    </div><div class="bk">
+<div class="nd warn" id="confirm">
   <p class="k">WhatsApp · booked</p><div class="st"><em class="pill p-gap">Not built</em></div><h3>Confirmation + reminders</h3><p>Booked in the chat, then a reminder 1 day and 1 hour before, with the Meet link.</p><ul><li>SMS reminders are off (0 SMS credits); WhatsApp fills the gap</li><li>Odoo Appointments emails stay as they are</li><li>Meta template: Utility</li></ul>
 </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">5</span><h2>Month 1 onwards</h2><p>The monthly image or video, and the booked track: the call and the no-show message.</p></div>
-    <div class="row g5">
-<div class="nd " id="monthly" style="grid-column:1">
-  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Material ready</em></div><h3>Monthly: one image or video</h3><p>Every 30 days, mid-way between the monthly emails. A drip image and a short video take turns, with one line of text.</p><ul><li>Month 1 image · 2 video · 3 image · 4 video · 5 image · 6 video, all matched to their need</li><li>Stops on a reply, a booking or STOP</li><li>After 6 months with no reply: WhatsApp stops, the email note carries on</li></ul>
+    <div class="bl"><span class="n">4</span><h2>Monthly, and the call</h2><p>After day 5 the drip goes monthly. The booked track: the call.</p></div>
+    <div class="tr"><div class="nt">
+<div class="nd " id="monthly">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Videos ready · compress</em></div><h3>Monthly: one image or video</h3><p>Every 30 days, mid-way between the monthly emails and never on an email day. A drip image and a short video take turns, with one line of text.</p><ul><li>Month 1 image · 2 video · 3 image · 4 video · 5 image · 6 video, all matched to their need</li><li>Video: under a minute, under 16 MB (the BIR CAS reel is 17.2 MB: compress it first)</li><li>Stops on a reply, a booking or STOP</li></ul>
 </div>
-<div class="nd key" id="call" style="grid-column:4">
+<div class="nd side" id="lost">
+  <p class="k">Stops</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>Stopped</h3><p>STOP, a 3 on the email (close my file), blocked, or 6 months without a reply. No more WhatsApp.</p><ul><li>Logged on the lead in Odoo, so no one messages them again by hand</li><li>After 6 months the email note carries on</li></ul>
+</div>
+    </div><div class="bk">
+<div class="nd key" id="call">
   <p class="k">Step</p><div class="st"><em class="pill p-live">Live</em></div><h3>15-minute call</h3><p>Sales + Neil.</p><ul><li>Mark Attended or No-show in Odoo right after the call: the flow branches on it</li></ul>
 </div>
-<div class="nd " id="noshow" style="grid-column:5">
-  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>No-show: friendly rebook</h3><p>"We missed you today, no worries at all. Want to pick another time?"</p><ul><li>Same day as the missed call</li><li>Not rebooked in 3 days: gets the day 13 check-in, then the monthly messages</li></ul>
-</div>
-    </div>
+    </div></div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">6</span><h2>After the call, and stops</h2><p>One WhatsApp nudge after the quote. The drip stops on STOP, reply 3, blocked or 6 months of silence.</p></div>
-    <div class="row g5">
-<div class="nd side" id="lost" style="grid-column:1">
-  <p class="k">Stops</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>Stopped</h3><p>STOP, reply 3, blocked, or 6 months without a reply. No more WhatsApp.</p><ul><li>Logged on the lead in Odoo, so no one messages them again by hand</li></ul>
+    <div class="bl"><span class="n">5</span><h2>After the call</h2><p>A no-show gets a friendly rebook. One WhatsApp nudge after the quote.</p></div>
+    <div class="tr"><div class="nt">
+<div class="nd " id="noshow">
+  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>No-show: friendly rebook</h3><p>"We missed you today, no worries at all. Want to pick another time?"</p><ul><li>Same day as the missed call</li><li>Not rebooked in 3 days: goes to the monthly messages</li></ul>
 </div>
-<div class="nd " id="quote" style="grid-column:4">
+    </div><div class="bk">
+<div class="nd " id="quote">
   <p class="k">Sales</p><div class="st"><em class="pill p-ready">Quote templates ready</em></div><h3>Quote + one WhatsApp nudge</h3><p>Quote by email as now. Day 3: one short WhatsApp, "any questions?"</p><ul><li>48. TechNext Sales Documents: proposal, quotation email + PDF</li><li>No fixed price is ever promised</li></ul>
 </div>
+    </div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">6</span><h2>The messages</h2><p>Word for word. Written the way a person on our team would type them: first name, short lines, one question, one link.</p></div>
+    <div class="row" style="display:block">
+<div class="nd wide"><p class="k">Humanised · signed as the TechNext team</p><p style="margin-bottom:10px">{{topic}} is filled from the lead's need in Odoo: "BIR CAS", "BIR e-invoicing", "your BIR reports" or "Odoo".</p><table class="tb big"><thead><tr><th>When</th><th>Message</th><th>Sent with</th><th>Meta template</th><th>Only if</th></tr></thead><tbody><tr><th>Day 0</th><td>Hi {{name}}, it's the TechNext team. We just tried calling about your {{topic}} enquiry, sorry we missed you. When's a good time to talk? Or grab 15 minutes here: {{booking link}}</td><td>Text</td><td>Utility</td><td>Opted in, sales call not answered</td></tr><tr><th>Day 2</th><td>Hi {{name}}, here's a one-page look at how we help with {{topic}}. Have a look when you've got a minute. Any questions, just reply here.</td><td>Catalog card for their need</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 4</th><td>Quick one, {{name}}. This sums up a check most businesses skip before {{topic}}. Worth 30 seconds 🙂</td><td>Drip image</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Every 30 days, up to 6 months</th><td>Hi {{name}}, one useful {{topic}} tip 👇 Hope it's useful. If anything's changed on your side, just reply.</td><td>Drip image or short video, taking turns (months 1, 3, 5 image; 2, 4, 6 video)</td><td>Marketing</td><td>No reply, not booked, not stopped</td></tr><tr><th>Booked</th><td>You're booked, {{name}}! {{date}} at {{time}}, 15 minutes with our BIR adviser. Meet link: {{link}}. See you then.</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>1 day + 1 hour before</th><td>Hi {{name}}, a quick reminder of our call {{tomorrow / in an hour}} at {{time}}. Link: {{link}}</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>No-show</th><td>Hi {{name}}, we missed you today, no worries at all. Want to pick another time? {{booking link}}</td><td>Text</td><td>Utility</td><td>Marked No-show</td></tr><tr><th>3 days after the quote</th><td>Hi {{name}}, just checking the quote came through OK. Happy to go through any questions here or on a quick call.</td><td>Text</td><td>Utility</td><td>Quote sent, no answer</td></tr></tbody></table></div>
     </div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">7</span><h2>The messages</h2><p>Word for word. Written the way a person on our team would type them: first name, short lines, one question, one link.</p></div>
+    <div class="bl"><span class="n">7</span><h2>Images and videos by need</h2><p>Now and then, not every day. Matched to the need tag on the lead.</p></div>
     <div class="row" style="display:block">
-<div class="nd wide"><p class="k">Humanised · signed as the TechNext team</p><p style="margin-bottom:10px">{{topic}} is filled from the lead's need in Odoo: "BIR CAS", "BIR e-invoicing", "your BIR reports" or "Odoo".</p><table class="tb big"><thead><tr><th>When</th><th>Message</th><th>Sent with</th><th>Meta template</th><th>Only if</th></tr></thead><tbody><tr><th>Day 0</th><td>Hi {{name}}, it's the TechNext team. We just tried calling about your {{topic}} enquiry, sorry we missed you. When's a good time to talk? Or grab 15 minutes here: {{booking link}}</td><td>Text</td><td>Utility</td><td>Opted in, sales call not answered</td></tr><tr><th>Day 2</th><td>Hi {{name}}, here's a one-page look at how we help with {{topic}}. Have a look when you've got a minute. Any questions, just reply here.</td><td>Catalog card for their need</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 6</th><td>Quick one, {{name}}. This sums up a check most businesses skip before {{topic}}. Worth 30 seconds 🙂</td><td>Drip image</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 10</th><td>Thought this might help, {{name}}: a short video on how a {{topic}} set-up works in practice. Under a minute.</td><td>Short video</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 13</th><td>Hi {{name}}, we don't want to keep messaging if the timing's not right. Just reply 1 to book a 15-minute call, 2 if later is better, or 3 and we'll close your file. No hard feelings either way.</td><td>Text</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Every 30 days</th><td>Hi {{name}}, one BIR tip for this month 👇 Hope it's useful. If anything's changed on your side, just reply.</td><td>Drip image or short video, taking turns</td><td>Marketing</td><td>Replied 2 or no reply; up to 6 months</td></tr><tr><th>Booked</th><td>You're booked, {{name}}! {{date}} at {{time}}, 15 minutes with our BIR adviser. Meet link: {{link}}. See you then.</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>1 day + 1 hour before</th><td>Hi {{name}}, a quick reminder of our call {{tomorrow / in an hour}} at {{time}}. Link: {{link}}</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>No-show</th><td>Hi {{name}}, we missed you today, no worries at all. Want to pick another time? {{booking link}}</td><td>Text</td><td>Utility</td><td>Marked No-show</td></tr><tr><th>3 days after the quote</th><td>Hi {{name}}, just checking the quote came through OK. Happy to go through any questions here or on a quick call.</td><td>Text</td><td>Utility</td><td>Quote sent, no answer</td></tr></tbody></table></div>
+<div class="nd wide"><p class="k">Drip images and short videos</p><table class="tb big"><thead><tr><th>Their need</th><th>Day 2 card</th><th>Drip image (day 4, months 1, 3, 5)</th><th>Video (months 2, 4, 6)</th></tr></thead><tbody><tr><th>BIR CAS / CBA</th><td>Catalog 03 CAS / CBA registration</td><td>Approved CAS posts and Drip Studio drips on CAS</td><td>BIR CAS reel 9:16 (0:46). 17.2 MB: compress under 16 MB, WhatsApp's video limit</td></tr><tr><th>BIR e-invoicing</th><td>Catalog 02 BIR e-invoicing</td><td>Approved e-invoicing posts, evergreen only</td><td><b>No video yet</b>: send a second drip image instead</td></tr><tr><th>BIR reports (SLSP, 2307, SAWT)</th><td>Catalog 04 BIR forms + withholding</td><td>Approved reports posts</td><td>Reel 38 Odoo accounting month-end</td></tr><tr><th>Odoo / business process</th><td>Catalog 06 or 07 Odoo</td><td>Drip Studio drips for their industry</td><td>Reels 29 one system, 30 lead to cash, 33 procure to pay</td></tr><tr><th>Not sure yet</th><td>Catalog 00 all services</td><td>Catalog 01 business showcase</td><td>Intro film v2 with captions (1:00)</td></tr></tbody></table><p class="ft"><b>Rules:</b> evergreen only: no deadline dates or month words. Never the same piece twice to one lead. Videos under a minute and under 16 MB, vertical 9:16 where we have it. One line of text with each, never a wall of copy.</p><p class="ft"><b>Where they come from:</b> 15. TechNext WhatsApp Catalog (cards 00-16), the approved 3:4 BIR posts and Drip Studio drips, and 39. TechNext Videos (All): BIR Compliance, Social Reels and Intro &amp; Promo.</p></div>
     </div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">8</span><h2>Images and videos by need</h2><p>Now and then, not every day. Matched to the need tag on the lead.</p></div>
+    <div class="bl"><span class="n">8</span><h2>House rules</h2><p>So it reads like a person, not a bot.</p></div>
     <div class="row" style="display:block">
-<div class="nd wide"><p class="k">Drip images and short videos</p><table class="tb big"><thead><tr><th>Their need</th><th>Day 2 card</th><th>Drip image (day 6, months 1, 3, 5)</th><th>Video (day 10, months 2, 4, 6)</th></tr></thead><tbody><tr><th>BIR CAS / CBA</th><td>Catalog 03 CAS / CBA registration</td><td>Approved CAS posts and Drip Studio drips on CAS</td><td>BIR CAS reel 9:16 (0:46). 17.2 MB: compress under 16 MB, WhatsApp's video limit</td></tr><tr><th>BIR e-invoicing</th><td>Catalog 02 BIR e-invoicing</td><td>Approved e-invoicing posts, evergreen only</td><td><b>No video yet</b>: send a second drip image instead</td></tr><tr><th>BIR reports (SLSP, 2307, SAWT)</th><td>Catalog 04 BIR forms + withholding</td><td>Approved reports posts</td><td>Reel 38 Odoo accounting month-end</td></tr><tr><th>Odoo / business process</th><td>Catalog 06 or 07 Odoo</td><td>Drip Studio drips for their industry</td><td>Reels 29 one system, 30 lead to cash, 33 procure to pay</td></tr><tr><th>Not sure yet</th><td>Catalog 00 all services</td><td>Catalog 01 business showcase</td><td>Intro film v2 with captions (1:00)</td></tr></tbody></table><p class="ft"><b>Rules:</b> evergreen only: no deadline dates or month words. Never the same piece twice to one lead. Videos under a minute and under 16 MB, vertical 9:16 where we have it. One line of text with each, never a wall of copy.</p><p class="ft"><b>Where they come from:</b> 15. TechNext WhatsApp Catalog (cards 00-16), the approved 3:4 BIR posts and Drip Studio drips, and 39. TechNext Videos (All): BIR Compliance, Social Reels and Intro &amp; Promo.</p></div>
+<div class="g3"><div class="nd "><h3>Sounds like someone typing</h3><p>First name, 2-4 short lines, everyday words and contractions, one question, one link at most. No headings, no bullet lists, no sales speak.</p></div><div class="nd "><h3>Language</h3><p>English only, UK spelling, no Taglish. At most one emoji, and none in a serious answer.</p></div><div class="nd "><h3>Timing</h3><p>Timed messages go out on weekdays between 9 AM and 6 PM Philippine time. Never on an email day (days 1, 3 and 5), and at most one a day. Replies to them go out any time.</p></div><div class="nd "><h3>Content rules</h3><p>No fixed price. Never "BIR-accredited", never linked to BIR or the government, Odoo is never "free". "5 Days*" always with its footnote. No promises on outcomes or dates.</p></div><div class="nd "><h3>Team, not one name</h3><p>Messages come from the TechNext team. No salesperson is named in the nurture messages.</p></div></div>
     </div>
   </section>
 
   <section class="band">
-    <div class="bl"><span class="n">9</span><h2>House rules</h2><p>So it reads like a person, not a bot.</p></div>
+    <div class="bl"><span class="n">9</span><h2>Five gaps to close</h2><p>Before the messages can be sent, once the plan is approved.</p></div>
     <div class="row" style="display:block">
-<div class="g3"><div class="nd "><h3>Sounds like someone typing</h3><p>First name, 2-4 short lines, everyday words and contractions, one question, one link at most. No headings, no bullet lists, no sales speak.</p></div><div class="nd "><h3>Language</h3><p>English only, UK spelling, no Taglish. At most one emoji, and none in a serious answer.</p></div><div class="nd "><h3>Timing</h3><p>Timed messages go out on weekdays between 9 AM and 6 PM Philippine time. Never on an email day, and never two unanswered messages within 3 days. Replies to them go out any time.</p></div><div class="nd "><h3>Content rules</h3><p>No fixed price. Never "BIR-accredited", never linked to BIR or the government, Odoo is never "free". "5 Days*" always with its footnote. No promises on outcomes or dates.</p></div><div class="nd "><h3>Team, not one name</h3><p>Messages come from the TechNext team. No salesperson is named in the nurture messages.</p></div></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="bl"><span class="n">10</span><h2>Five gaps to close</h2><p>Before the messages can be sent, once the plan is approved.</p></div>
-    <div class="row" style="display:block">
-<div class="g3"><div class="nd warn"><h3>1. Our WhatsApp Business number in Odoo</h3><p>Only Odoo's demo account is connected now. Connect our number through Meta (business verification), then test on a team phone first.</p></div><div class="nd warn"><h3>2. Opt-in on the forms</h3><p>Add "OK to message me on WhatsApp" to the web form and the booking page. Leads without it get email only.</p></div><div class="nd warn"><h3>3. Meta-approved templates</h3><p>The 10 messages above go to Meta for approval: Utility for booking and follow-ups, Marketing for cards, images and videos. Meta charges per template message, Marketing more than Utility.</p></div><div class="nd warn"><h3>4. Image and video set per need</h3><p>Tag drips and videos by need, compress videos under 16 MB, and fill the gap: no e-invoicing video yet.</p></div><div class="nd warn"><h3>5. Marketing Automation access</h3><p>Same as the email flow: an admin gives "Marketing Automation: User" access so both flows run in one campaign and never clash.</p></div></div>
+<div class="g3"><div class="nd warn"><h3>1. Our WhatsApp Business number in Odoo</h3><p>Only Odoo's demo account is connected now. Connect our number through Meta (business verification), then test on a team phone first.</p></div><div class="nd warn"><h3>2. Opt-in on the forms</h3><p>Add "OK to message me on WhatsApp" to the web form and the booking page. Leads without it get email only.</p></div><div class="nd warn"><h3>3. Meta-approved templates</h3><p>The 8 messages above go to Meta for approval: Utility for booking and follow-ups, Marketing for cards, images and videos. Meta charges per template message, Marketing more than Utility.</p></div><div class="nd warn"><h3>4. Image and video set per need</h3><p>Tag drips and videos by need, compress videos under 16 MB, and fill the gap: no e-invoicing video yet.</p></div><div class="nd warn"><h3>5. Marketing Automation access</h3><p>Same as the email flow: an admin gives "Marketing Automation: User" access so both flows run in one campaign and never clash.</p></div></div>
     </div>
   </section>
 
@@ -386,18 +381,16 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
   // [from, to, route, style, label, opts]
   var W = [
-    ['newlead','optin','d','main','every lead'],
+    ['newlead','optin','v','main','every lead'],
     ['booking','confirm','d','main','books a call'],
     ['optin','hello','h','main','opted in'],
     ['hello','reply','h','dash','reply'],
-    ['hello','card','vr','main','no reply',{below:'optin'}],
-    ['card','drip','h','main','4 days'],
-    ['drip','video','vr','main','4 days',{below:'card'}],
-    ['video','checkin','h','main','3 days'],
-    ['checkin','monthly','vr','main','2 or no reply',{below:'video'}],
-    ['monthly','lost','d','amb','STOP / 6 months'],
-    ['confirm','call','vr','main',null,{below:'confirm'}],
-    ['call','noshow','h','dash','no-show'],
+    ['hello','card','v','main','no reply',{dy:14}],
+    ['card','drip','h','main','2 days'],
+    ['drip','monthly','vr','main','then monthly',{below:'card'}],
+    ['monthly','lost','h','amb','6 months'],
+    ['confirm','call','d','main',null],
+    ['call','noshow','v','dash','no-show',{dy:48}],
     ['call','quote','d','main','attended']
   ];
   function box(id){
