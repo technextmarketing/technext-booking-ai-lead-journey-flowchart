@@ -65,7 +65,7 @@ b,strong{color:var(--ink);font-weight:600}
 .nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
 .nd ul li:first-child{border-top:0}
 .nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
-#n6 ul li i{min-width:30px}
+#n6 ul li i{min-width:38px}
 .bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
 .bkd h3{margin:0}
 .bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
@@ -180,19 +180,20 @@ b,strong{color:var(--ink);font-weight:600}
         <p>Email format and blanks are checked. A Cloudflare check shows only if Cloudflare asks.</p>
       </div></div>
       <div class="col">
-        <div class="nd key" id="n6" style="width:330px">
+        <div class="nd key" id="n6" style="width:350px">
           <p class="k">Button · "Secure My BIR Blueprint"</p>
-          <div class="bkd"><span class="bkd-leaf"><b>DEC</b><strong>19</strong><em>Booked</em></span><h3>3-second "You're booked" animation, then on by itself</h3></div>
+          <div class="bkd"><span class="bkd-leaf"><b>DEC</b><strong>19</strong><em>Booked</em></span><h3>Loading that lasts as long as Odoo takes, then "You're booked"</h3></div>
           <ul>
-            <li><i>0-1s</i>Locking in your slot: the picked day pulls out of the calendar, the paper plane flies a lap, 3 checks tick (slot held, contact details saved, confirmation email)</li>
-            <li><i>1-2s</i>A BOOKED stamp lands on the date</li>
-            <li><i>2-3s</i>"You're booked, Maria." with date, time and the confirmation email, then the business questions open</li>
+            <li><i>Wait</i>Locking in your slot: the date pulls out and the paper plane circles until Odoo answers. Each check ticks when its Odoo step is done: slot form, booking saved (lead, event, emails), confirmation</li>
+            <li><i>Done</i>The plane lands, a BOOKED stamp hits, "You're booked, Maria." with date, time and email (1.65 s)</li>
+            <li><i>Exit</i>The date card flies into the "Your meeting" bar and the business questions rise in</li>
+            <li><i>Slow</i>After 6 s: "Odoo is taking a little longer". Slot taken: "Pick another time", details kept. No answer in 20 s: "Try again"</li>
           </ul>
-          <p class="ft">No buttons to click. Reduced motion: a still card for 1.8 s. Saving edited contact details later skips it.</p>
+          <p class="ft">Measured 15 Dec from Manila: Odoo slot form 0.4-0.8 s, Odoo pages 0.7-1.9 s. The save itself is estimated at 1.2-2.4 s, not timed, so no fake booking was made. Usual wait 2-4.5 s, never under 0.9 s. No buttons on success. Reduced motion: still card, same waits.</p>
         </div>
         <div class="nd odoo" id="o1" style="width:300px">
           <p class="k">Live version · <em>odoo</em></p>
-          <p>Appointments books the slot: a lead in CRM and an event in Calendar. The booking rules send the auto-reply and Meet link and assign the salesperson.</p>
+          <p>Appointments books the slot: a lead in CRM and an event in Calendar. The loading animation waits on these real requests. The booking rules send the auto-reply and Meet link and assign the salesperson.</p>
         </div>
       </div>
     </div>
