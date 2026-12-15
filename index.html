@@ -19,11 +19,11 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:32px 24px 48px;min-width:1700px}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
 h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
 b,strong{color:var(--ink);font-weight:600}
 
-#cv{position:relative;width:1640px;margin:0 auto;padding:48px 48px 40px;background:#fff;border:1px solid var(--line);border-radius:22px;
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
   background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
 #wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
 
@@ -120,6 +120,24 @@ b,strong{color:var(--ink);font-weight:600}
 .fn ul{margin:0;padding-left:16px}
 .small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
 @media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+@media (prefers-reduced-motion:reduce){#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
 </style>
 </head>
 <body>
@@ -427,7 +445,7 @@ b,strong{color:var(--ink);font-weight:600}
       m.appendChild(pa); defs.appendChild(m);
     });
     svg.appendChild(defs);
-    W.forEach(function(w){
+    W.forEach(function(w, idx){
       var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
       if (route === 'h'){
         var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
@@ -458,16 +476,45 @@ b,strong{color:var(--ink);font-weight:600}
       path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
       if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
       path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
       svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
       if (lab){
         var mp = midPoint(p), s = document.createElement('span');
         s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
         s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
         cv.appendChild(s);
       }
     });
   }
-  function go(){ requestAnimationFrame(draw); }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ requestAnimationFrame(function(){ draw(); paint(); }); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
   window.addEventListener('load', go); window.addEventListener('resize', go);
 })();
