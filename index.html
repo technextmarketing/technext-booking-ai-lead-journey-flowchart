@@ -136,6 +136,8 @@ b,strong{color:var(--ink);font-weight:600}
 #wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
 #cv.is-focus #wires path.fl:not(.on){opacity:0}
 @keyframes flowDots{to{stroke-dashoffset:-240}}
+.nd a.lk{color:var(--blue-700);text-decoration:underline;text-decoration-color:#C9D9F4;text-underline-offset:3px;font-weight:600}
+.nd a.lk:hover{text-decoration-color:currentColor}
 /* site nav */
 .nav .dd-btn.is-current{color:var(--blue-700)}
 .nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
@@ -182,6 +184,10 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
 .pan-hint svg{width:16px;height:16px;color:var(--blue)}
 @media print{.pan-hint{display:none}}
 /* pan:end */
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
 </style>
 </head>
 <body>
@@ -310,7 +316,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <!-- 4 -->
   <section class="band">
     <div class="bl"><span class="n">4</span><h2>Answer Nexi's 5 questions</h2><p>Not an interview. Every question is about the lead's main problem and opens with a short echo of their last answer.</p></div>
-    <div class="row">
+    <div class="row" style="gap:84px">
       <div class="col"><div class="nd dc" id="n9" style="width:220px">
         <p class="k">AI · before each question</p><h3>Asks the next thing about the problem</h3>
         <p>Reads the main problem and the last answer, then asks what it still needs to understand about that problem.</p>
@@ -382,34 +388,34 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   <!-- 6 -->
   <section class="band">
     <div class="bl"><span class="n">6</span><h2>Confirm and decide</h2><p>The call turns the draft into the final quotation.</p></div>
-    <div class="row">
-      <div class="col"><div class="nd key" id="n19" style="width:260px">
+    <div class="row" style="gap:76px">
+      <div class="col"><div class="nd key" id="n19" style="width:240px">
         <p class="k">Confirmation page</p><h3>Booking confirmed</h3>
         <p>Call time and Meet details, plus a "Your draft quotation" card and the notes for the call.</p>
       </div></div>
       <div class="col">
-        <div class="nd" id="n20" style="width:290px">
+        <div class="nd" id="n20" style="width:270px">
           <p class="k">Google Meet · 15 minutes</p><h3>BIR Blueprint Call</h3>
-          <p>Jeric and Neil check the scope and price with the lead and answer the notes from the chat.</p>
+          <p>Sales and Neil check the scope and price with the lead and answer the notes from the chat.</p>
         </div>
-        <div class="nd warn" id="x1" style="width:290px">
-          <p class="k">No-show</p><p>Rebooking link, then the lead nurture plan.</p>
+        <div class="nd warn" id="x1" style="width:270px">
+          <p class="k">No-show</p><p>Rebooking link, then the lead nurture plan: <a class="lk" href="02-technext-email-automated-template.html">automated emails</a> and <a class="lk" href="04-technext-whatsapp-marketing-drip.html">WhatsApp drip</a>.</p>
         </div>
-        <div class="nd warn" id="x2" style="width:290px">
-          <p class="k">Not ready yet</p><p>Lead nurture plan: emails and WhatsApp until they come back.</p>
+        <div class="nd warn" id="x2" style="width:270px">
+          <p class="k">Not ready yet</p><p>Lead nurture plan: <a class="lk" href="02-technext-email-automated-template.html">automated emails</a> and <a class="lk" href="04-technext-whatsapp-marketing-drip.html">WhatsApp drip</a> until they come back.</p>
         </div>
       </div>
       <div class="col">
-        <div class="nd" id="n21" style="width:270px">
+        <div class="nd" id="n21" style="width:250px">
           <p class="k">Decision · lead</p><h3>Accepts and signs</h3>
           <p>The final quotation, online in Odoo, in one click. Valid 30 days.</p>
         </div>
-        <div class="nd odoo" id="o3" style="width:270px">
+        <div class="nd odoo" id="o3" style="width:250px">
           <p class="k">Live version · <em>odoo</em></p>
           <p>Signing on the Odoo portal confirms the sales order. Set-up is billed half on acceptance, half at go-live.</p>
         </div>
       </div>
-      <div class="col"><div class="nd key" id="n22" style="width:280px">
+      <div class="col"><div class="nd key" id="n22" style="width:260px">
         <p class="k">Won</p><h3>Project starts</h3>
         <ul>
           <li><i>1</i>Kick-off and project plan with dates</li>
@@ -581,7 +587,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
   cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
-  function go(){ requestAnimationFrame(function(){ draw(); paint(); }); }
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
   // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
   [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
     var btn = li.querySelector('.dd-btn'), t, hov = false;

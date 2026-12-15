@@ -188,6 +188,10 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
 .pan-hint svg{width:16px;height:16px;color:var(--blue)}
 @media print{.pan-hint{display:none}}
 /* pan:end */
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
 </style>
 </head>
 <body>
@@ -554,7 +558,7 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
   cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
-  function go(){ requestAnimationFrame(function(){ draw(); paint(); }); }
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
   // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
   [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
     var btn = li.querySelector('.dd-btn'), t, hov = false;
