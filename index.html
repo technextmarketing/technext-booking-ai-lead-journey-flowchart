@@ -65,6 +65,15 @@ b,strong{color:var(--ink);font-weight:600}
 .nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
 .nd ul li:first-child{border-top:0}
 .nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:30px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
 .nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
 .nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
 .nd.dc .k{color:var(--blue-700)}
@@ -171,9 +180,15 @@ b,strong{color:var(--ink);font-weight:600}
         <p>Email format and blanks are checked. A Cloudflare check shows only if Cloudflare asks.</p>
       </div></div>
       <div class="col">
-        <div class="nd" id="n6" style="width:300px">
-          <p class="k">Button · "Secure My BIR Blueprint"</p><h3>Time is reserved</h3>
-          <p>The page shows the held time in Manila time and moves on to the business questions.</p>
+        <div class="nd key" id="n6" style="width:330px">
+          <p class="k">Button · "Secure My BIR Blueprint"</p>
+          <div class="bkd"><span class="bkd-leaf"><b>DEC</b><strong>19</strong><em>Booked</em></span><h3>3-second "You're booked" animation, then on by itself</h3></div>
+          <ul>
+            <li><i>0-1s</i>Locking in your slot: the picked day pulls out of the calendar, the paper plane flies a lap, 3 checks tick (slot held, contact details saved, confirmation email)</li>
+            <li><i>1-2s</i>A BOOKED stamp lands on the date</li>
+            <li><i>2-3s</i>"You're booked, Maria." with date, time and the confirmation email, then the business questions open</li>
+          </ul>
+          <p class="ft">No buttons to click. Reduced motion: a still card for 1.8 s. Saving edited contact details later skips it.</p>
         </div>
         <div class="nd odoo" id="o1" style="width:300px">
           <p class="k">Live version · <em>odoo</em></p>
