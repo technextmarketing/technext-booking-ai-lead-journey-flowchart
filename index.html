@@ -137,6 +137,10 @@ b,strong{color:var(--ink);font-weight:600}
 #cv.is-focus #wires path.fl:not(.on){opacity:0}
 @keyframes flowDots{to{stroke-dashoffset:-240}}
 /* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
 .nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
 .nav-logo{display:flex;align-items:center}
@@ -163,29 +167,45 @@ li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
 .dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
 .dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
 .dd a:hover{background:var(--blue-050)}
-.dd a.soon{cursor:default;opacity:.7}
-.dd a.soon:hover{background:none}
-.dd a.soon b::after{content:"Soon";margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--amber-050);color:var(--amber);border:1px solid #F0DDB4;font:600 10.5px/1 var(--font);vertical-align:2px}
 @media print{.nav{display:none}}
 @media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
 @media print{#wires path.fl{display:none}}
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Automation flows">
   <div class="nav-in">
-    <a class="nav-logo" href="./" aria-label="TechNext, lead journey"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
     <ul>
       <li><a href="./" aria-current="page">Appointment Booking</a></li>
       <li class="has-dd">
         <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <ul class="dd" id="dd-email">
-          <li><a href="https://technextsg.github.io/technext-marketing-dashboard/email-flowchart.html"><b>Automated Marketing Template</b><span>The nurture emails every new lead gets, day by day</span></a></li>
-          <li><a class="soon" aria-disabled="true" tabindex="-1"><b>AI Response</b><span>How the AI answers a lead's email reply</span></a></li>
+          <li><a href="02-technext-email-automated-template.html"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
         </ul>
       </li>
-      <li><a href="https://technextsg.github.io/technext-marketing-dashboard/whatsapp-flowchart.html">WhatsApp Message</a></li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </nav>
@@ -578,5 +598,45 @@ li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
   window.addEventListener('load', go); window.addEventListener('resize', go);
 })();
 </script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
 </body>
 </html>

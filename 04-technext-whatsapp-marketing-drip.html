@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>WhatsApp marketing drip | TechNext (flowchart)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 15 Dec 2026: WhatsApp message flow (plan only). Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 8px}
+.nd .ft b{font-weight:600}
+.row.g5{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:30px 56px;align-items:start;max-width:1620px}
+.nd.wide{max-width:1380px}
+.tb.big{margin-top:0;font-size:12.5px}
+.tb.big thead th{font:700 10.5px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:2px 16px 8px 0;white-space:normal}
+.tb.big tbody th,.tb.big tbody td{padding:9px 16px 9px 0;vertical-align:top}
+.tb.big tbody th{width:104px;white-space:normal}
+.tb.big td:last-child{padding-right:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 30px;max-width:1380px}
+.lede+.lede{margin-top:10px}
+.lede a{color:var(--blue-700)}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:44px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Automation flows">
+  <div class="nav-in">
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <ul>
+      <li><a href="./">Appointment Booking</a></li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-email">
+          <li><a href="02-technext-email-automated-template.html"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
+        </ul>
+      </li>
+      <li class="has-dd">
+        <button class="dd-btn is-current" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html" aria-current="page"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<main id="cv" aria-label="WhatsApp marketing drip flowchart">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <header class="hd">
+    <div>
+      <p class="eb">Plan · WhatsApp · Marketing drip</p>
+      <h1>WhatsApp marketing drip: <span class="hl">materials that keep the conversation warm</span></h1>
+      <p class="lede">Scheduled WhatsApp messages that tell the lead we are here and send them useful material. Runs next to the <a href="02-technext-email-automated-template.html">email nurture flow</a>, never on the same day. Five short messages in 14 days (day 0, 2, 6, 10 and 13), then a drip image or a short video once a month, for up to 6 months. A reply stops the drip and goes to Sales.</p>
+      <p class="lede"><b>Plan only: nothing is set up and no WhatsApp message is sent from this flow yet.</b> The Odoo WhatsApp app is installed on technext.odoo.com, but only Odoo's demo account is connected. Our WhatsApp Business number, Meta-approved message templates and an opt-in line on the forms come first (the five gaps below). Click any box to follow its wires.</p>
+    </div>
+  </header>
+
+  <div class="leg">
+    <span><i class="ln"></i>Lead's path</span>
+    <span><i class="ln dash"></i>Branch or reply</span>
+    <span><i class="ln amb"></i>Stop</span>
+    <i class="sep"></i>
+    <span><em class="pill p-live">Live</em>happens today</span>
+    <span><em class="pill p-ready">Drafted</em>text or material ready, not loaded</span>
+    <span><em class="pill p-gap">Not built</em>needs work first</span>
+    <span><em class="pill p-plan">Plan only</em>nothing switched on</span>
+  </div>
+
+  <section class="band">
+    <div class="bl"><span class="n">1</span><h2>A lead comes in</h2><p>A new lead with a mobile number starts the timed track. A booking takes the lead off it.</p></div>
+    <div class="row g5">
+<div class="nd key" id="newlead" style="grid-column:1">
+  <p class="k">Trigger</p><div class="st"><em class="pill p-live">Happens today</em></div><h3>New lead in Odoo with a mobile number</h3><p>Web form, booking page, referral or a lead Sales adds. Starts the WhatsApp track on any day.</p><ul><li>Mobile: the web form and booking page already ask for it (required)</li><li>Not in the flow: spam, "Not a prospect", won deals, team and test numbers</li><li>Same lead is in the email nurture flow: WhatsApp never goes out on an email day</li></ul>
+</div>
+<div class="nd key" id="booking" style="grid-column:5">
+  <p class="k">Trigger</p><div class="st"><em class="pill p-live">Live</em></div><h3>Books a 15-minute call</h3><p>technext.odoo.com/appointment/2, from any message link. Leaves the timed messages.</p><ul><li>One CRM opportunity per booking (rule 15, live)</li><li>Timed WhatsApp messages stop; booking messages take over</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">2</span><h2>Day 0</h2><p>Check opt-in, then say hello if the sales call was not answered. A reply stops the drip.</p></div>
+    <div class="row g5">
+<div class="nd warn" id="optin" style="grid-column:1">
+  <p class="k">Odoo · before every message</p><div class="st"><em class="pill p-gap">Not built</em></div><h3>Opt-in + stop check</h3><p>Before every message: did they agree to WhatsApp? Have they replied, booked or said stop?</p><ul><li>Opt-in: a tick box "OK to message me on WhatsApp" on the web form and booking page (to add)</li><li>No opt-in: email only</li><li>Stops for good: STOP, reply 3, "not interested", blocked, or the number is not on WhatsApp</li><li>Pauses: they reply, they book, or Sales moves them to Discovery</li></ul><p class="ft">Next step: add the opt-in line to both forms, then this filter in the Odoo campaign.</p>
+</div>
+<div class="nd " id="hello" style="grid-column:2">
+  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>Day 0 · Hello after the call</h3><p>Only if the sales call isn't answered. A short, friendly note with the booking link.</p><ul><li>Sales calls first (rule 2, live). The hello goes out only if nobody picks up</li><li>Text: in "The messages" below</li><li>Meta template: Utility, a follow-up on their own enquiry</li></ul><p class="ft">Next step: send the text to Meta for approval once our number is connected.</p>
+</div>
+<div class="nd side" id="reply" style="grid-column:3">
+  <p class="k">Pause</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>A reply stops the drip</h3><p>Any reply from the lead ends the timed messages. The chat goes to Sales; how replies are answered is on the AI Response page.</p><ul><li>Never two unanswered messages within 3 days</li><li>Replying 2 on day 13 is the one case that carries on, with the monthly message</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">3</span><h2>Days 2 to 6</h2><p>A catalog card, then a drip image. Only if there is no reply and no booking.</p></div>
+    <div class="row g5">
+<div class="nd " id="card" style="grid-column:1">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Cards ready</em></div><h3>Day 2 · Catalog card for their need</h3><p>One card from the WhatsApp catalog that matches their problem, with two lines of text.</p><ul><li>E-invoicing: card 02 · CAS / CBA: card 03 · BIR forms: card 04</li><li>Audit records: card 05 · Odoo: card 06 or 07 · Not sure: card 00</li><li>Folder: 15. TechNext WhatsApp Catalog</li><li>Meta template: Marketing, image header</li></ul>
+</div>
+<div class="nd " id="drip" style="grid-column:2">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Images ready</em></div><h3>Day 6 · Drip image</h3><p>One drip post on their topic. Useful to look at, not an ad.</p><ul><li>From the approved 3:4 BIR posts and Drip Studio drips that match the need tag</li><li>Evergreen only: no deadline dates or month words</li><li>Never the same image twice to one lead</li><li>Meta template: Marketing, image header</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">4</span><h2>Days 10 to 13</h2><p>A short video and the reply 1, 2 or 3 check-in. Booked leads get their confirmation.</p></div>
+    <div class="row g5">
+<div class="nd " id="video" style="grid-column:1">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Videos ready · compress</em></div><h3>Day 10 · Short video</h3><p>Under a minute, on their topic, played right in the chat.</p><ul><li>CAS / CBA: BIR CAS reel 9:16 (0:46, 17.2 MB: compress under 16 MB, the WhatsApp limit)</li><li>Odoo / process: Social Reels 29, 30, 33 · Reports: reel 38 month-end</li><li>Not sure: intro film v2 with captions. No e-invoicing video yet: send a second drip image</li><li>Folder: 39. TechNext Videos (All)</li></ul>
+</div>
+<div class="nd key" id="checkin" style="grid-column:2">
+  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>Day 13 · Reply 1, 2 or 3</h3><p>A polite last check: 1 = book a call, 2 = later, 3 = close my file.</p><ul><li>1: booking link + Sales To-Do</li><li>2 or no reply: monthly image or video</li><li>3: closed, no more WhatsApp</li><li>Day 13, so it never lands on the same day as the day 14 email</li></ul>
+</div>
+<div class="nd warn" id="confirm" style="grid-column:5">
+  <p class="k">WhatsApp · booked</p><div class="st"><em class="pill p-gap">Not built</em></div><h3>Confirmation + reminders</h3><p>Booked in the chat, then a reminder 1 day and 1 hour before, with the Meet link.</p><ul><li>SMS reminders are off (0 SMS credits); WhatsApp fills the gap</li><li>Odoo Appointments emails stay as they are</li><li>Meta template: Utility</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">5</span><h2>Month 1 onwards</h2><p>The monthly image or video, and the booked track: the call and the no-show message.</p></div>
+    <div class="row g5">
+<div class="nd " id="monthly" style="grid-column:1">
+  <p class="k">WhatsApp · image / video</p><div class="st"><em class="pill p-ready">Material ready</em></div><h3>Monthly: one image or video</h3><p>Every 30 days, mid-way between the monthly emails. A drip image and a short video take turns, with one line of text.</p><ul><li>Month 1 image · 2 video · 3 image · 4 video · 5 image · 6 video, all matched to their need</li><li>Stops on a reply, a booking or STOP</li><li>After 6 months with no reply: WhatsApp stops, the email note carries on</li></ul>
+</div>
+<div class="nd key" id="call" style="grid-column:4">
+  <p class="k">Step</p><div class="st"><em class="pill p-live">Live</em></div><h3>15-minute call</h3><p>Sales + Neil.</p><ul><li>Mark Attended or No-show in Odoo right after the call: the flow branches on it</li></ul>
+</div>
+<div class="nd " id="noshow" style="grid-column:5">
+  <p class="k">WhatsApp · text</p><div class="st"><em class="pill p-ready">Text drafted</em></div><h3>No-show: friendly rebook</h3><p>"We missed you today, no worries at all. Want to pick another time?"</p><ul><li>Same day as the missed call</li><li>Not rebooked in 3 days: gets the day 13 check-in, then the monthly messages</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">6</span><h2>After the call, and stops</h2><p>One WhatsApp nudge after the quote. The drip stops on STOP, reply 3, blocked or 6 months of silence.</p></div>
+    <div class="row g5">
+<div class="nd side" id="lost" style="grid-column:1">
+  <p class="k">Stops</p><div class="st"><em class="pill p-plan">Plan only</em></div><h3>Stopped</h3><p>STOP, reply 3, blocked, or 6 months without a reply. No more WhatsApp.</p><ul><li>Logged on the lead in Odoo, so no one messages them again by hand</li></ul>
+</div>
+<div class="nd " id="quote" style="grid-column:4">
+  <p class="k">Sales</p><div class="st"><em class="pill p-ready">Quote templates ready</em></div><h3>Quote + one WhatsApp nudge</h3><p>Quote by email as now. Day 3: one short WhatsApp, "any questions?"</p><ul><li>48. TechNext Sales Documents: proposal, quotation email + PDF</li><li>No fixed price is ever promised</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">7</span><h2>The messages</h2><p>Word for word. Written the way a person on our team would type them: first name, short lines, one question, one link.</p></div>
+    <div class="row" style="display:block">
+<div class="nd wide"><p class="k">Humanised · signed as the TechNext team</p><p style="margin-bottom:10px">{{topic}} is filled from the lead's need in Odoo: "BIR CAS", "BIR e-invoicing", "your BIR reports" or "Odoo".</p><table class="tb big"><thead><tr><th>When</th><th>Message</th><th>Sent with</th><th>Meta template</th><th>Only if</th></tr></thead><tbody><tr><th>Day 0</th><td>Hi {{name}}, it's the TechNext team. We just tried calling about your {{topic}} enquiry, sorry we missed you. When's a good time to talk? Or grab 15 minutes here: {{booking link}}</td><td>Text</td><td>Utility</td><td>Opted in, sales call not answered</td></tr><tr><th>Day 2</th><td>Hi {{name}}, here's a one-page look at how we help with {{topic}}. Have a look when you've got a minute. Any questions, just reply here.</td><td>Catalog card for their need</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 6</th><td>Quick one, {{name}}. This sums up a check most businesses skip before {{topic}}. Worth 30 seconds 🙂</td><td>Drip image</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 10</th><td>Thought this might help, {{name}}: a short video on how a {{topic}} set-up works in practice. Under a minute.</td><td>Short video</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Day 13</th><td>Hi {{name}}, we don't want to keep messaging if the timing's not right. Just reply 1 to book a 15-minute call, 2 if later is better, or 3 and we'll close your file. No hard feelings either way.</td><td>Text</td><td>Marketing</td><td>No reply, not booked</td></tr><tr><th>Every 30 days</th><td>Hi {{name}}, one BIR tip for this month 👇 Hope it's useful. If anything's changed on your side, just reply.</td><td>Drip image or short video, taking turns</td><td>Marketing</td><td>Replied 2 or no reply; up to 6 months</td></tr><tr><th>Booked</th><td>You're booked, {{name}}! {{date}} at {{time}}, 15 minutes with our BIR adviser. Meet link: {{link}}. See you then.</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>1 day + 1 hour before</th><td>Hi {{name}}, a quick reminder of our call {{tomorrow / in an hour}} at {{time}}. Link: {{link}}</td><td>Text</td><td>Utility</td><td>Booked a call</td></tr><tr><th>No-show</th><td>Hi {{name}}, we missed you today, no worries at all. Want to pick another time? {{booking link}}</td><td>Text</td><td>Utility</td><td>Marked No-show</td></tr><tr><th>3 days after the quote</th><td>Hi {{name}}, just checking the quote came through OK. Happy to go through any questions here or on a quick call.</td><td>Text</td><td>Utility</td><td>Quote sent, no answer</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">8</span><h2>Images and videos by need</h2><p>Now and then, not every day. Matched to the need tag on the lead.</p></div>
+    <div class="row" style="display:block">
+<div class="nd wide"><p class="k">Drip images and short videos</p><table class="tb big"><thead><tr><th>Their need</th><th>Day 2 card</th><th>Drip image (day 6, months 1, 3, 5)</th><th>Video (day 10, months 2, 4, 6)</th></tr></thead><tbody><tr><th>BIR CAS / CBA</th><td>Catalog 03 CAS / CBA registration</td><td>Approved CAS posts and Drip Studio drips on CAS</td><td>BIR CAS reel 9:16 (0:46). 17.2 MB: compress under 16 MB, WhatsApp's video limit</td></tr><tr><th>BIR e-invoicing</th><td>Catalog 02 BIR e-invoicing</td><td>Approved e-invoicing posts, evergreen only</td><td><b>No video yet</b>: send a second drip image instead</td></tr><tr><th>BIR reports (SLSP, 2307, SAWT)</th><td>Catalog 04 BIR forms + withholding</td><td>Approved reports posts</td><td>Reel 38 Odoo accounting month-end</td></tr><tr><th>Odoo / business process</th><td>Catalog 06 or 07 Odoo</td><td>Drip Studio drips for their industry</td><td>Reels 29 one system, 30 lead to cash, 33 procure to pay</td></tr><tr><th>Not sure yet</th><td>Catalog 00 all services</td><td>Catalog 01 business showcase</td><td>Intro film v2 with captions (1:00)</td></tr></tbody></table><p class="ft"><b>Rules:</b> evergreen only: no deadline dates or month words. Never the same piece twice to one lead. Videos under a minute and under 16 MB, vertical 9:16 where we have it. One line of text with each, never a wall of copy.</p><p class="ft"><b>Where they come from:</b> 15. TechNext WhatsApp Catalog (cards 00-16), the approved 3:4 BIR posts and Drip Studio drips, and 39. TechNext Videos (All): BIR Compliance, Social Reels and Intro &amp; Promo.</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">9</span><h2>House rules</h2><p>So it reads like a person, not a bot.</p></div>
+    <div class="row" style="display:block">
+<div class="g3"><div class="nd "><h3>Sounds like someone typing</h3><p>First name, 2-4 short lines, everyday words and contractions, one question, one link at most. No headings, no bullet lists, no sales speak.</p></div><div class="nd "><h3>Language</h3><p>English only, UK spelling, no Taglish. At most one emoji, and none in a serious answer.</p></div><div class="nd "><h3>Timing</h3><p>Timed messages go out on weekdays between 9 AM and 6 PM Philippine time. Never on an email day, and never two unanswered messages within 3 days. Replies to them go out any time.</p></div><div class="nd "><h3>Content rules</h3><p>No fixed price. Never "BIR-accredited", never linked to BIR or the government, Odoo is never "free". "5 Days*" always with its footnote. No promises on outcomes or dates.</p></div><div class="nd "><h3>Team, not one name</h3><p>Messages come from the TechNext team. No salesperson is named in the nurture messages.</p></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">10</span><h2>Five gaps to close</h2><p>Before the messages can be sent, once the plan is approved.</p></div>
+    <div class="row" style="display:block">
+<div class="g3"><div class="nd warn"><h3>1. Our WhatsApp Business number in Odoo</h3><p>Only Odoo's demo account is connected now. Connect our number through Meta (business verification), then test on a team phone first.</p></div><div class="nd warn"><h3>2. Opt-in on the forms</h3><p>Add "OK to message me on WhatsApp" to the web form and the booking page. Leads without it get email only.</p></div><div class="nd warn"><h3>3. Meta-approved templates</h3><p>The 10 messages above go to Meta for approval: Utility for booking and follow-ups, Marketing for cards, images and videos. Meta charges per template message, Marketing more than Utility.</p></div><div class="nd warn"><h3>4. Image and video set per need</h3><p>Tag drips and videos by need, compress videos under 16 MB, and fill the gap: no e-invoicing video yet.</p></div><div class="nd warn"><h3>5. Marketing Automation access</h3><p>Same as the email flow: an admin gives "Marketing Automation: User" access so both flows run in one campaign and never clash.</p></div></div>
+    </div>
+  </section>
+
+  <div class="fn">
+    <div><h4>What exists today</h4><ul>
+      <li>The Odoo WhatsApp app is installed on technext.odoo.com. Only Odoo's demo account is connected.</li>
+      <li>Sales call (rule 2) and one CRM opportunity per booking (rule 15) are live.</li>
+      <li>Catalog cards, drip images and videos are ready. One video needs compressing under 16 MB.</li>
+    </ul></div>
+    <div><h4>Before it can run</h4><ul>
+      <li>Our WhatsApp Business number, Meta-approved templates and the opt-in line on the forms.</li>
+      <li>Videos and images tagged by need, and Marketing Automation access.</li>
+    </ul></div>
+    <div><h4>House rules kept</h4><ul>
+      <li>Messages come from the TechNext team, in plain words, one link at most.</li>
+      <li>No fixed price, and no promises on outcomes or dates.</li>
+      <li>*5 Days is for standard technical deployments with clean, reconciled data ledgers. Bigger scopes take longer.</li>
+    </ul></div>
+  </div>
+  <p class="small">Plan · Flowchart 15 Dec 2026, built from the WhatsApp plan of 14 Dec 2026, Drive folders 15 (WhatsApp Catalog) and 39 (Videos) and the Odoo app check of 11 Dec · Internal, desktop view.</p>
+</main>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [
+    ['newlead','optin','d','main','every lead'],
+    ['booking','confirm','d','main','books a call'],
+    ['optin','hello','h','main','opted in'],
+    ['hello','reply','h','dash','reply'],
+    ['hello','card','vr','main','no reply',{below:'optin'}],
+    ['card','drip','h','main','4 days'],
+    ['drip','video','vr','main','4 days',{below:'card'}],
+    ['video','checkin','h','main','3 days'],
+    ['checkin','monthly','vr','main','2 or no reply',{below:'video'}],
+    ['monthly','lost','d','amb','STOP / 6 months'],
+    ['confirm','call','vr','main',null,{below:'confirm'}],
+    ['call','noshow','h','dash','no-show'],
+    ['call','quote','d','main','attended']
+  ];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect();
+    var l = r.left - c.left, t = r.top - c.top;
+    return { l:l, t:t, r:l + r.width, b:t + r.height, cx:l + r.width / 2, cy:t + r.height / 2, h:r.height };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+</body>
+</html>

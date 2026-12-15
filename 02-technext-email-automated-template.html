@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Lead nurture: automated marketing template | TechNext (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 15 Dec 2026: flowchart of the automated marketing template. Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:30px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+
+/* page 02 additions */
+.pill{font-style:normal}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 7px}
+.nd{overflow-wrap:break-word}
+.row.eq{align-items:stretch}
+.grp{display:flex;gap:30px;align-items:flex-start;flex:none}
+.eq .grp{align-items:stretch}
+.grp.rg{margin-left:auto}
+.sp{flex:none}
+.eq .col>.nd{flex:1}
+.gr3,.gr4{display:grid;gap:20px;align-items:stretch;width:100%}
+.gr3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb.w{margin-top:8px}
+.tb.w thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px 6px 0;border-bottom:1px solid var(--line)}
+.tb.w td,.tb.w tbody th{padding:8px 14px 8px 0}
+.tb.w tbody th{white-space:normal}
+.tb .pill{white-space:normal;line-height:1.3}
+.tb .num{text-align:right;font-weight:700;color:var(--ink);padding-left:12px}
+.lede+.lede{margin-top:10px}
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Automation flows">
+  <div class="nav-in">
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <ul>
+      <li><a href="./">Appointment Booking</a></li>
+      <li class="has-dd">
+        <button class="dd-btn is-current" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-email">
+          <li><a href="02-technext-email-automated-template.html" aria-current="page"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
+        </ul>
+      </li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<main id="cv" aria-label="Automated marketing template flowchart">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <header class="hd">
+    <div>
+      <p class="eb">Plan · Email marketing · Automated marketing template</p>
+      <h1>Every new lead in Odoo gets the same <span class="hl">nurture flow</span>, automatically</h1>
+      <p class="lede">It starts the moment a lead lands in the Odoo CRM or books on the Odoo page. Days count from that moment, so it runs for every new lead, in any month, with no calendar dates. The emails run for 14 days, then one note a month. A lead leaves the emails as soon as they book, reply, unsubscribe or sales moves them to Discovery.</p>
+      <p class="lede"><b>Plan only: nothing is set up in Odoo and no email is sent from this flow yet.</b> Odoo already has the tool (checked 11 Dec): the Marketing Automation app is installed on technext.odoo.com, so this flow can run as one always-on campaign. Rico's login cannot open it yet: an admin needs to give "Marketing Automation: User" access. The WhatsApp app is installed too, but only Odoo's demo account is connected.</p>
+      <p class="lede"><b>1</b> always-on campaign · <b>7</b> emails, day 1 to day 14, then one monthly note until they book · <b>5</b> Odoo rules already live (auto-reply, Sales To-Do, booking emails, Meet link) · <b>6</b> gaps before it can run.</p>
+    </div>
+  </header>
+
+  <div class="leg">
+    <span><i class="ln"></i>Path</span>
+    <span><i class="ln dash"></i>Branch or side step</span>
+    <span><i class="ln amb"></i>Waiting, not built</span>
+    <i class="sep"></i>
+    <span><em class="pill p-live">Live</em>today in Odoo</span>
+    <span><em class="pill p-ready">Ready</em>drafted or template ready, not loaded</span>
+    <span><em class="pill p-gap">Gap</em>not built</span>
+    <span><em class="pill p-plan">Plan only</em>proposed</span>
+  </div>
+  <p class="small" style="margin:-16px 0 18px">Left: leads that have not booked get the nurture emails. Right: leads that booked get the call track. Every email has one button to the Odoo booking page: one click moves the lead to the right side and stops the emails. Hover or click a box to follow its lines.</p>
+
+  <section class="band">
+    <div class="bl"><span class="n">1</span><h2>Enters Odoo</h2><p>Two ways in: a new lead in the CRM, or a booking on the Odoo page.</p></div>
+    <div class="row"><div class="grp"><div class="col"><div class="nd key" id="newlead" style="width:216px">
+<p class="k">Trigger</p><p class="st"><em class="pill p-live">Happens today</em></p><h3>New lead lands in Odoo CRM</h3><p>Web form, email reply, referral or a lead sales adds. Starts the flow on any day of any month.</p><ul><li>Days count from the moment the lead is created, so every new lead gets the same journey</li><li>Not in the flow: spam tags, "Not a prospect", won deals, team and test addresses</li><li>A salesperson is set automatically (rule 17, live)</li></ul></div></div></div><div class="grp rg"><div class="col"><div class="nd key" id="booking" style="width:230px">
+<p class="k">Trigger · booked track</p><p class="st"><em class="pill p-live">Live</em></p><h3>Books on the Odoo appointment page</h3><p>technext.odoo.com/appointment/2. Goes straight to the booked track, no nurture emails.</p><ul><li>A lead in the nurture flow who clicks any email button lands here too, and leaves the nurture emails</li><li>One CRM opportunity per booking (rule 15, live)</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">2</span><h2>Day 0</h2><p>The first minutes: an auto-reply, a Sales To-Do, and the rule that decides who stays in the emails.</p></div>
+    <div class="row eq"><div class="grp"><div class="col"><div class="nd " id="autoreply" style="width:216px">
+<p class="k">Email · web form leads</p><p class="st"><em class="pill p-live">Live (rule 11)</em></p><h3>Instant auto-reply</h3><p>"Thank you for contacting TechNext", sent by Odoo the moment a web form lead is saved.</p><ul><li>Automation rule 11 "Website enquiry: auto-reply", template 90</li><li>Only for web form leads (tag Website). Referral and manual leads get W1 as their first email</li></ul></div></div><div class="col"><div class="nd side" id="jtodo" style="width:216px">
+<p class="k">Sales · call / WhatsApp</p><p class="st"><em class="pill p-live">Live (rule 2)</em></p><h3>Sales: call within the hour</h3><p>Odoo gives sales a To-Do on every new lead. Call, log the result, follow up on WhatsApp.</p><ul><li>Rule 2 "Follow-up To-Do for the salesperson", live</li><li>Script: 13. TechNext Sales Scripts / TechNext_BIR_Compliance_Script_Sheet.xlsx</li><li>To add in the campaign: automatic To-Dos on day 2 (WhatsApp card), day 7 (second call) and day 14 (last call)</li><li>WhatsApp catalog cards: 15. TechNext WhatsApp Catalog</li></ul></div></div><div class="col"><div class="nd odoo" id="exit" style="width:216px"><p class="k">Odoo does it · <em>odoo</em></p><p class="st"><em class="pill p-ready">Set in the campaign</em></p><h3>Exit rule, before every step</h3><p>Booked, replied, unsubscribed, bounced or moved to Discovery? The lead leaves the emails.</p><ul><li>Booked a call → booked track (right)</li><li>Replied → no more automatic emails; sales gets a To-Do to answer</li><li>Unsubscribed or bounced → stops for good</li><li>Sales moves the lead to Discovery or later → sales owns it</li></ul><p class="ft">Marked lost as spam or "Not a prospect" → stops. Next step: set this rule inside the Odoo Marketing Automation campaign.</p></div></div></div><div class="grp rg"><div class="col"><div class="nd " id="confirm" style="width:230px">
+<p class="k">Email · booked track</p><p class="st"><em class="pill p-live">Live</em></p><h3>Confirmation, Meet link + 3 reminders</h3><p>Odoo emails right away, then 1 day, 3 hours and 1 hour before the call.</p><ul><li>"Your 15-Min meeting request is in" from sales@</li><li>Meet link sent when sales confirms (rule 14)</li><li>SMS reminders are off: Odoo has 0 SMS credits</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">3</span><h2>Days 1-5</h2><p>W1, W2 and W3 for leads who have not booked. The booked track runs the 15-minute call.</p></div>
+    <div class="row eq"><div class="grp"><div class="col"><div class="nd " id="w1" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Drafted</em></p><h3>Day 1 · W1 Welcome letter</h3><p>Personal letter: what the 15-minute talk gives you, and 3 things to have ready.</p><ul><li>Built 11 Dec: email kit emails/dec11-welcome/01</li><li>Plain letter from the TechNext team (no salesperson named), one booking button</li><li>Evergreen: no dates</li></ul><p class="ft">Next step: load into the Odoo campaign as the day 1 email</p></div></div><div class="col"><div class="nd " id="w2" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Drafted</em></p><h3>Day 3 · W2 Three questions</h3><p>Does BIR e-invoicing cover you? Three questions, EOPT facts and 3 reasons to hire us.</p><ul><li>Built 11 Dec: email kit emails/dec11-welcome/02</li><li>Evergreen: no dates</li></ul><p class="ft">Next step: load into the Odoo campaign as the day 3 email</p></div></div><div class="col"><div class="nd " id="w3" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Drafted</em></p><h3>Day 5 · W3 Six records</h3><p>Six records their team can clean this week, with or without us.</p><ul><li>Built 11 Dec: email kit emails/dec11-welcome/03</li><li>Evergreen: no dates</li></ul><p class="ft">Next step: load into the Odoo campaign as the day 5 email</p></div></div></div><div class="grp rg"><div class="col"><div class="nd " id="call" style="width:230px">
+<p class="k">Step · booked track</p><p class="st"><em class="pill p-live">Live</em></p><h3>15-min Blueprint call</h3><p>Sales + Neil. Coverage, set-up needs, timing. Decks: company profile, What is Odoo, services.</p><ul><li>Mark the booking Attended or No-show in Odoo right after the call: the flow branches on it</li><li>Decks: technextsg.github.io/technext-presentations</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">4</span><h2>Days 7-11</h2><p>Three emails cut from the All-Leads series. On the booked track: no-show or attended.</p></div>
+    <div class="row eq"><div class="grp"><div class="col"><div class="nd " id="v1" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Needs evergreen edit</em></p><h3>Day 7 · BIR CAS or CBA, know which is yours</h3><p>All-Leads email 09. CAS / CBA is the top need, so it comes first.</p><ul><li>Source: All-Leads 09 (Odoo mailing #15)</li><li>Edit: one "December" line</li><li>Same day: Sales To-Do "second call"</li></ul><p class="ft">Next step: make the evergreen edit, then load as the day 7 email</p></div></div><div class="col"><div class="nd " id="v2" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Needs evergreen edit</em></p><h3>Day 9 · Your PDF is not a BIR e-invoice</h3><p>All-Leads email 02, made evergreen.</p><ul><li>Source: All-Leads 02 (Odoo mailing #8)</li><li>Edit: remove the 31 December sub-line and month words</li></ul><p class="ft">Next step: make the evergreen edit, then load as the day 9 email</p></div></div><div class="col"><div class="nd " id="v3" style="width:216px">
+<p class="k">Email</p><p class="st"><em class="pill p-ready">Needs evergreen edit</em></p><h3>Day 11 · Every BIR report from one set-up</h3><p>All-Leads email 03: books, 2307, SLSP, SAWT from the same records.</p><ul><li>Source: All-Leads 03 (Odoo mailing #9)</li><li>Edit: remove the 31 December sub-line and "December"</li></ul><p class="ft">Next step: make the evergreen edit, then load as the day 11 email</p></div></div></div><div class="grp rg"><div class="col"><div class="nd " id="noshow" style="width:230px">
+<p class="k">Email · no-show</p><p class="st"><em class="pill p-ready">Template ready</em></p><h3>No-show: rebook email</h3><p>"We missed you. Pick a new time?" Same day as the missed call.</p><ul><li>Template: email kit dec03-crm/04-noshow-rebook</li><li>Not rebooked in 3 days → gets the day 14 "Reply with 1, 2 or 3" letter, then the monthly note</li></ul></div></div><div class="col"><div class="nd warn" id="recap" style="width:230px">
+<p class="k">Not built yet</p><p class="st"><em class="pill p-gap">Not built</em></p><h3>Call recap email</h3><p>We don't have this. What we heard, what the set-up needs, next step + date.</p><ul><li>Suggested: sent within 24 hours of an Attended call, from the lead in Odoo</li><li>Attach the matching sample BIR report</li></ul><p class="ft">Next step: write the template</p></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">5</span><h2>Day 14</h2><p>The last email: reply 1, 2 or 3. On the booked track: proposal and quotation.</p></div>
+    <div class="row eq"><div class="grp"><div class="sp" style="width:216px"></div><div class="col"><div class="nd dc" id="reply123" style="width:462px">
+<p class="k">Decision · day 14 email</p><p class="st"><em class="pill p-ready">Needs evergreen edit</em></p><h3>Day 14 · Reply with 1, 2 or 3</h3><p>Team letter. 1 = book a call, 2 = monthly note only, 3 = close my file.</p><ul><li>Source: All-Leads 11 (#17), remove the deadline line</li><li>Reply 1 → sales books the call · 2 or no reply → monthly note · 3 → closed + blacklist</li><li>Same day: Sales To-Do "last call"</li></ul><p class="ft">Next step: make the evergreen edit, then load as the day 14 email</p></div></div></div><div class="grp rg"><div class="col"><div class="nd side" id="notready" style="width:230px">
+<p class="k">Branch</p><h3>Attended, not ready yet</h3><p>Goes straight to the monthly note. No more value emails after a call.</p><ul><li>Sales logs "not ready" + the reason on the lead</li><li>Any booking click later brings them back to the booked track</li></ul></div></div><div class="col"><div class="nd " id="quote" style="width:230px">
+<p class="k">Step · booked track</p><p class="st"><em class="pill p-ready">Templates ready</em></p><h3>Proposal + quotation email</h3><p>Proposal PDF and the Odoo-style quotation email with a PDF button.</p><ul><li>48. TechNext Sales Documents (Dec 2026) / 01 proposal, 05 quotation email, 02 quotation PDF</li><li>No fixed price is ever promised</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">6</span><h2>Every 30 days</h2><p>One note a month until they book or unsubscribe. Quote follow-ups sit on the booked track.</p></div>
+    <div class="row"><div class="grp"><div class="sp" style="width:216px"></div><div class="col"><div class="nd " id="monthly" style="width:462px">
+<p class="k">Email · every 30 days</p><p class="st"><em class="pill p-ready">Months 1-5 ready</em></p><h3>Monthly note, every 30 days</h3><p>Months 1-5 reuse the emails cut from the 14 days. One topic + the booking button, until they book or unsubscribe.</p><ul><li>Month 1 Book 15 minutes, leave with your plan (05) · 2 Six questions before you pick a provider (07) · 3 Four questions for your accountant (08) · 4 Set up BIR CAS and keep your software (04) · 5 How we work (10)</li><li>05, 07, 08 and 04 need the evergreen edit; 10 is ready as is</li><li>From month 6: a new monthly note is needed (the old 03-newsletter-monthly is out of date)</li><li>Lost leads that could come back (no-show, too small, no reason) join here 30 days after they are closed</li></ul><p class="ft">Next step: write the month 6 note before the first leads reach it</p></div></div></div><div class="grp rg"><div class="col"><div class="nd warn" id="qfollow" style="width:230px">
+<p class="k">Not built yet</p><p class="st"><em class="pill p-gap">Not built</em></p><h3>Quote follow-up emails</h3><p>We don't have this. Day 2, 5 and 10 after the quote.</p><ul><li>Suggested: day 2 "any questions?", day 5 one client story, day 10 "should we hold your start date?"</li><li>A client story needs the client's OK</li></ul><p class="ft">Next step: write the three templates</p></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">7</span><h2>Sign</h2><p>Agreement PDFs, then the proforma invoice email.</p></div>
+    <div class="row"><div class="grp"></div><div class="grp rg"><div class="col"><div class="nd " id="sign" style="width:230px">
+<p class="k">Step · booked track</p><p class="st"><em class="pill p-ready">Templates ready</em></p><h3>MSA + SLA + proforma invoice</h3><p>Agreement PDFs, then the proforma invoice email with a PDF button.</p><ul><li>48 / 04a MSA, 04b SLA, 06 proforma email, 03 proforma PDF</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">8</span><h2>End</h2><p>Closed or unsubscribed, or a client.</p></div>
+    <div class="row"><div class="grp"><div class="sp" style="width:216px"></div><div class="col"><div class="nd side" id="lost" style="width:462px">
+<p class="k">Leaves the flow</p><h3>Closed or unsubscribed</h3><p>Reply 3, unsubscribe or bounce. No more emails.</p><ul><li>Reply 3 → Closed Lost + blacklist</li><li>Unsubscribe link works in every campaign email (Odoo mailing)</li></ul></div></div></div><div class="grp rg"><div class="col"><div class="nd key" id="won" style="width:230px">
+<p class="k">Goal</p><h3>Client: 5 Days* BIR CAS Set-Up</h3><p>Closed Won. The kickoff deck goes out next.</p><ul><li>Kickoff deck: technext-presentations</li><li>*5 Days is for standard technical deployments with clean, reconciled data ledgers. Bigger scopes take longer</li></ul></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">9</span><h2>Problem tracks</h2><p>Proposed, plan only. Odoo sends the track that matches the need tag.</p></div>
+    <div class="row"><div style="display:flex;flex-direction:column;gap:20px;width:100%"><div class="nd"><p class="k">Proposed · plan only</p><p class="st"><em class="pill p-plan">Plan only</em></p><h3>Each email answers the lead's own problem</h3><p>Same start (day 0 auto-reply + sales call) and the same exit rule. After that, Odoo sends the track that matches the need tag. Each email: one problem, one useful check, one button. The swap block follows their software.</p><table class="tb w"><thead><tr><th>Track</th><th>Who (signal in Odoo)</th><th>Emails, day by day</th><th>Material</th></tr></thead><tbody><tr><th>1 · E-invoicing</th><td>Tag "BIR: E-invoicing" or "Am I covered?", booking focus "E-invoicing readiness"</td><td>d1 W1 · d3 Three questions (W2) · d5 PDF is not an e-invoice (02) · d7 Provider questions (07) · d11 Questions for your accountant (08)</td><td><em class="pill p-ready">Have it, evergreen edit</em></td></tr><tr><th>2 · CAS / CBA registration</th><td>Tag "BIR: CAS / CBA" or "5-Day Express", booking focus "Registering CAS / CBA books"</td><td>d1 W1 · d3 CAS or CBA (09) · d5 What the RDO asks in a CAS application · d7 Six records (W3) · d11 Every BIR report from one set-up (03)</td><td><em class="pill p-ready">Have it: All-Leads + CAS series (nov21, dec03)</em></td></tr><tr><th>3 · BIR reports</th><td>Tag "BIR: SLSP, SAWT, QAP", booking focus "SLSP, 2307s, quarter-end"</td><td>d1 W1 · d3 Every BIR report from one set-up (03) · d5 Keep your software (04) · d7 Six records (W3) · d11 Sample reports pack</td><td><em class="pill p-ready">Have most; sample pack email to write</em></td></tr><tr><th>4 · Accounting firms</th><td>Tag "BIR: Firm client set ups" or "Interest: Firm partnership", booking focus "Firm partnership"</td><td>d1 Welcome letter for firms · d3 One set-up pattern for every client · d7 Client checklist your team can reuse · d11 How a partnership works</td><td><em class="pill p-gap">Not built</em></td></tr><tr><th>5 · Odoo / business process</th><td>Tags "Interest: Business process / ERP / Odoo"</td><td>Sales 1:1 for now (24 leads since 20 Oct is too few for a track)</td><td><em class="pill p-live">Sales</em></td></tr><tr><th>6 · Not sure yet</th><td>No need tag</td><td>d1 W1 with "reply 1, 2, 3 or 4" · reply → joins that track · no reply → d3 Three questions (W2) → track 1</td><td><em class="pill p-ready">W1 needs the reply line</em></td></tr><tr><th>All tracks</th><td>Not booked by day 14</td><td>d14 Reply with 1, 2 or 3 (11) → monthly note on their topic</td><td><em class="pill p-ready">Months 1-5 from current emails</em></td></tr></tbody></table></div><div class="gr3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nd side"><p class="k">Content rule for every email</p><p>Open with their problem in their words ("You asked about registering your books as CAS"), give one check they can run today, show what changes after the set-up, and end with one button. Nothing about other problems.</p></div><div class="nd side"><p class="k">Software swap block</p><p>QuickBooks / Xero: "your software stays, we connect to it". Excel / none: "what BIR expects your books to show, and how a set-up gets you there". Never an "Excel to Odoo" pitch.</p></div></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">10</span><h2>What clients tell us</h2><p>Read from the Odoo CRM (read-only), 11 Dec. The emails should follow these problems, not one list for everyone.</p></div>
+    <div class="row"><div class="gr3"><div class="nd"><p class="k">Audit · web form lead tags</p><h3>"What do you need?" on 952 real web-form leads since 20 Oct</h3><table class="tb"><tr><td>BIR CAS / CBA</td><td class="num">195</td></tr><tr><td>BIR e-invoicing</td><td class="num">111</td></tr><tr><td>5 Days* set-up</td><td class="num">29</td></tr><tr><td>Odoo, ERP, business process</td><td class="num">24</td></tr><tr><td>Accounting firms</td><td class="num">23</td></tr><tr><td>Am I covered?</td><td class="num">12</td></tr><tr><td>SLSP, SAWT, QAP reports</td><td class="num">11</td></tr></table><p class="ft">Many leads carry no need tag (bookings, referrals, leads added by hand).</p></div><div class="nd"><p class="k">Audit · booking page, since 12 Nov</p><h3>"Primary focus for this call"</h3><table class="tb"><tr><td>E-invoicing readiness</td><td class="num">84</td></tr><tr><td>Registering CAS / CBA books</td><td class="num">34</td></tr><tr><td>Accounting firm partnership</td><td class="num">6</td></tr><tr><td>SLSP, 2307, quarter-end</td><td class="num">2</td></tr></table></div><div class="nd"><p class="k">Audit · booking page, since 12 Nov</p><h3>"Accounting software you use"</h3><table class="tb"><tr><td>QuickBooks</td><td class="num">~20</td></tr><tr><td>None yet</td><td class="num">~19</td></tr><tr><td>Excel</td><td class="num">~17</td></tr><tr><td>Xero</td><td class="num">5</td></tr></table><p class="ft">Test bookings left out where marked. Counts are rounded where answers were typed in different ways.</p></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">11</span><h2>What Odoo sends, and when</h2><p>Current flow, step by step.</p></div>
+    <div class="row"><div class="nd" style="width:100%"><p class="k">Current flow · materials</p><table class="tb w"><thead><tr><th>When</th><th>What goes out</th><th>Only if</th><th>Status</th><th>Material</th></tr></thead><tbody><tr><th>Day 0</th><td>Instant auto-reply "Thank you for contacting TechNext"</td><td>Web form lead</td><td><em class="pill p-live">Live</em></td><td>Rule 11, template 90</td></tr><tr><th>Day 0</th><td>Sales To-Do: call within the hour</td><td>Every new lead</td><td><em class="pill p-live">Live</em></td><td>Rule 2; call script sheet</td></tr><tr><th>Day 1</th><td>W1 welcome letter</td><td>Not booked</td><td><em class="pill p-ready">Drafted</em></td><td>Email kit dec11-welcome/01</td></tr><tr><th>Day 2</th><td>Sales To-Do: WhatsApp the matching catalog card</td><td>Not booked, has mobile</td><td><em class="pill p-ready">To set up</em></td><td>15. TechNext WhatsApp Catalog</td></tr><tr><th>Day 3</th><td>W2 Three BIR e-invoicing questions</td><td>Not booked, no reply</td><td><em class="pill p-ready">Drafted</em></td><td>dec11-welcome/02</td></tr><tr><th>Day 5</th><td>W3 Six records your team can clean</td><td>Not booked, no reply</td><td><em class="pill p-ready">Drafted</em></td><td>dec11-welcome/03</td></tr><tr><th>Day 7</th><td>BIR CAS or CBA, know which is yours + Sales To-Do: second call</td><td>Not booked, no reply</td><td><em class="pill p-ready">Evergreen edit</em></td><td>All-Leads 09</td></tr><tr><th>Day 9</th><td>Your PDF is not a BIR e-invoice</td><td>Not booked, no reply</td><td><em class="pill p-ready">Evergreen edit</em></td><td>All-Leads 02</td></tr><tr><th>Day 11</th><td>Every BIR report from one set-up</td><td>Not booked, no reply</td><td><em class="pill p-ready">Evergreen edit</em></td><td>All-Leads 03</td></tr><tr><th>Day 14</th><td>Reply with 1, 2 or 3 + Sales To-Do: last call</td><td>Not booked, no reply</td><td><em class="pill p-ready">Evergreen edit</em></td><td>All-Leads 11</td></tr><tr><th>Every 30 days</th><td>Monthly note. Months 1-5: Book 15 minutes (05), Provider questions (07), Questions for your accountant (08), Keep your software (04), How we work (10)</td><td>Replied 2 or no reply, or attended and not ready</td><td><em class="pill p-ready">Months 1-5 ready · 6+ needed</em></td><td>All-Leads 05, 07, 08, 04, 10</td></tr><tr><th>Booked</th><td>Confirmation, Meet link, reminders 1 day / 3 h / 1 h</td><td>Booked a call</td><td><em class="pill p-live">Live</em></td><td>Odoo Appointments, rule 14</td></tr><tr><th>No-show</th><td>"We missed you. Pick a new time?" Not rebooked in 3 days → gets the day 14 letter</td><td>Marked No-show</td><td><em class="pill p-ready">Ready</em></td><td>dec03-crm/04</td></tr><tr><th>After the call</th><td>Call recap email</td><td>Marked Attended</td><td><em class="pill p-gap">Not built</em></td><td>-</td></tr><tr><th>Quote sent</th><td>Follow-ups 2, 5 and 10 days after the quote</td><td>No answer yet</td><td><em class="pill p-gap">Not built</em></td><td>-</td></tr><tr><th>Lost, could come back</th><td>Joins the monthly note 30 days after closing</td><td>No-show, too small, no reason</td><td><em class="pill p-ready">To set up</em></td><td>-</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">12</span><h2>Six gaps to close</h2><p>Before it can run, once the plan is approved.</p></div>
+    <div class="row"><div class="gr3"><div class="nd warn"><p class="k">Not built</p><h3>1. Marketing Automation access</h3><p>The app is installed, but Rico's login cannot open it. An admin gives "Marketing Automation: User" access, then we build the campaign and test it on a test lead first.</p></div><div class="nd warn"><p class="k">Not built</p><h3>2. Evergreen copies of 8 All-Leads emails</h3><p>09, 02, 03 and 11 for the 14 days; 05, 07, 08 and 04 for monthly notes 1-4. They carry the 31 December line or a month word. Small edits, then they work in any month. 10 is ready as is.</p></div><div class="nd warn"><p class="k">Not built</p><h3>3. Monthly note from month 6</h3><p>Months 1-5 reuse current emails. From month 6: one reusable note with one BIR check, one Odoo tip and the booking button. The only old one is the August 2026 newsletter.</p></div><div class="nd warn"><p class="k">Not built</p><h3>4. Call recap email</h3><p>Sent within 24 hours of an Attended call: what we heard, what the set-up needs, next step and date.</p></div><div class="nd warn"><p class="k">Not built</p><h3>5. Quote follow-up emails</h3><p>2, 5 and 10 days after the quote. Day 5 can carry one client story once a client says yes to it.</p></div><div class="nd warn"><p class="k">Not built</p><h3>6. WhatsApp</h3><p>Odoo's WhatsApp app has only the demo account. Connect our WhatsApp Business number to automate it; until then sales sends the card from a To-Do, and needs a short message text for each step.</p></div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">13</span><h2>How Odoo runs it</h2><p>One campaign in Odoo Marketing Automation.</p></div>
+    <div class="row"><div class="gr4"><div class="nd odoo"><p class="k">Odoo does it · <em>odoo</em></p><h3>Who enters</h3><p>CRM leads with an email, created after go-live, not tagged spam or junk, not "Not a prospect", not won. New leads join on their own, every day.</p></div><div class="nd odoo"><p class="k">Odoo does it · <em>odoo</em></p><h3>How the steps fire</h3><p>Each email is a step "X days after the previous one", with the filter "no meeting booked, still New or Contacted". Replies, bounces and unsubscribes stop the lead.</p></div><div class="nd odoo"><p class="k">Odoo does it · <em>odoo</em></p><h3>Sales stays in the loop</h3><p>Calls and WhatsApp messages are To-Do steps for sales in the same campaign, so they appear in the salesperson's Odoo activities on the right day.</p></div><div class="nd odoo"><p class="k">Odoo does it · <em>odoo</em></p><h3>Same house rules</h3><p>One "Talk to BIR Expert Adviser" button to /appointment/2, a value box and three reasons in every email, "5 Days*" with the footnote, no fixed price, never "BIR-accredited".</p></div></div></div>
+  </section>
+
+  <div class="fn">
+    <div><h4>Live in Odoo today</h4><ul>
+      <li>5 rules: auto-reply, Sales To-Do, booking emails, Meet link, salesperson set on new leads.</li>
+      <li>Marketing Automation app installed on technext.odoo.com.</li>
+      <li>WhatsApp app installed, but only Odoo's demo account is connected.</li>
+    </ul></div>
+    <div><h4>Before it can run</h4><ul>
+      <li>An admin gives "Marketing Automation: User" access.</li>
+      <li>The six gaps above: evergreen edits, month 6 note, call recap, quote follow-ups, WhatsApp.</li>
+      <li>Nothing is set up in Odoo and no email is sent from this flow yet.</li>
+    </ul></div>
+    <div><h4>House rules kept</h4><ul>
+      <li>Plain letters from the TechNext team, one booking button, no fixed price, never "BIR-accredited".</li>
+      <li>A lead leaves the emails when they book, reply, unsubscribe or sales moves them to Discovery.</li>
+      <li>*5 Days is for standard technical deployments with clean, reconciled data ledgers. Bigger scopes take longer.</li>
+    </ul></div>
+  </div>
+  <p class="small">Plan · Built 11 Dec 2026 from the email kit, Odoo automation rules (read-only check) and Drive folders 07, 13, 15 and 48 · Flowchart 15 Dec 2026 · Internal, desktop view.</p>
+</main>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [
+    ['newlead','autoreply','v','main','web form'],
+    ['newlead','jtodo','v','main','every lead',{dy:16}],
+    ['booking','confirm','v','main'],
+    ['autoreply','w1','v','main','not booked'],
+    ['exit','confirm','h','dash','booked'],
+    ['confirm','call','v','main'],
+    ['w1','w2','h','main'], ['w2','w3','h','main'],
+    ['w3','v1','v','main','wait 2 days'],
+    ['call','noshow','v','dash','no-show',{dy:-18}],
+    ['call','recap','v','main','attended'],
+    ['v1','v2','h','main'], ['v2','v3','h','main'],
+    ['v3','reply123','v','main','wait 3 days',{dy:-18}],
+    ['noshow','reply123','v','dash',null,{dy:-2}],
+    ['recap','notready','v','dash','not yet',{dy:18}],
+    ['recap','quote','v','main','good fit'],
+    ['reply123','monthly','v','main','2 or no reply'],
+    ['notready','monthly','v','dash',null,{dy:18}],
+    ['quote','qfollow','v','amb','waiting'],
+    ['qfollow','sign','v','main','accepted'],
+    ['sign','won','v','main','paid'],
+    ['monthly','lost','v','dash','unsubscribes'],
+    ['reply123','lost','vr','dash',null,{below:'sign'}]
+  ];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect();
+    var l = r.left - c.left, t = r.top - c.top;
+    return { l:l, t:t, r:l + r.width, b:t + r.height, cx:l + r.width / 2, cy:t + r.height / 2, h:r.height };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+</body>
+</html>
