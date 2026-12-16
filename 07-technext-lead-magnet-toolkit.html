@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Lead Magnet Toolkit | TechNext (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 16 Dec 2026: flowchart of the BIR Toolkit lead magnet. Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:30px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+
+/* page 02 additions */
+.pill{font-style:normal}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 7px}
+.nd{overflow-wrap:break-word}
+.row.eq{align-items:stretch}
+.grp{display:flex;gap:30px;align-items:flex-start;flex:none}
+.eq .grp{align-items:stretch}
+.grp.rg{margin-left:auto}
+.sp{flex:none}
+.eq .col>.nd{flex:1}
+.gr3,.gr4{display:grid;gap:20px;align-items:stretch;width:100%}
+.gr3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb.w{margin-top:8px}
+.tb.w thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px 6px 0;border-bottom:1px solid var(--line)}
+.tb.w td,.tb.w tbody th{padding:8px 14px 8px 0}
+.tb.w tbody th{white-space:normal}
+.tb .pill{white-space:normal;line-height:1.3}
+.tb .num{text-align:right;font-weight:700;color:var(--ink);padding-left:12px}
+.lede+.lede{margin-top:10px}
+/* two-track flow layout (15 Dec) */
+.band{padding:36px 0}
+.tt{display:flex;gap:72px;align-items:flex-start}
+.trk{flex:1 1 0;min-width:0;display:flex;gap:56px;align-items:flex-start}
+.trk.eq{align-items:stretch}
+.trk>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.bk{flex:0 0 300px;margin-left:auto;display:flex;flex-direction:column;gap:72px}
+.bk>.nd{width:100%}
+/* page 07 layout */
+.fr{display:flex;gap:56px;align-items:flex-start}
+.fr.eq{align-items:stretch}
+.fr>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.fr.six{gap:24px}
+.fr.six>.nd{flex:1 1 0;min-width:0;max-width:none}
+.fr>.s4{flex:0 0 420px;min-width:0;max-width:none}
+.fr>.s2{flex:1 1 300px;min-width:240px;max-width:400px}
+.fr.g110{gap:110px}.fr.g180{gap:190px}
+.fr>.cl{flex:0 0 300px;display:flex;flex-direction:column;gap:36px}
+.fr>.cl>.nd{width:100%}
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Automation flows">
+  <div class="nav-in">
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <ul>
+      <li><a href="./">Appointment Booking</a></li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-email">
+          <li><a href="02-technext-email-automated-template.html"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
+        </ul>
+      </li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
+      <li><a href="06-technext-ads-campaign.html">Ads Campaign</a></li>
+      <li><a href="07-technext-lead-magnet-toolkit.html" aria-current="page">Lead Magnet Toolkit</a></li>
+      <li><a href="08-technext-marketing-automation.html">Marketing Automation</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="cv" aria-label="Lead magnet toolkit flowchart">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <header class="hd">
+    <div>
+      <p class="eb">Plan · BIR Toolkit lead magnet</p>
+      <h1>From a free BIR tool <span class="hl">to a booked adviser call</span></h1>
+      <p class="lede">The Free BIR Toolkit is an open library: 14 work tools for owners and accountants, no sign-up. Every item ends with "Talk to BIR Expert Adviser", and the booking is the lead. After the booking, Odoo runs every step on its own. This chart follows the lead magnet plan (updated 9 Dec).</p>
+      <p class="lede"><b>Plan only.</b> Nothing is live on ads, the site or the CRM yet. Item 01 (Field Guide) is drafted; the other 13 are still to build. Only the Odoo booking page and the details form run today (green pills).</p>
+      <p class="lede"><b>14</b> materials in the toolkit (PDF, Excel / Sheets, HTML, video · 3 build sets) · <b>0</b> sign-ups (open library: the booking is the lead) · <b>0/14</b> items ready (Item 01 Field Guide drafted) · <b>US$10.88</b> or less per toolkit booking (test guess · Ad 233 baseline, 30 Nov to 6 Dec).</p>
+    </div>
+  </header>
+
+  <div class="leg">
+    <span><i class="ln"></i>Path</span>
+    <span><i class="ln dash"></i>Branch or side step</span>
+    <span><i class="ln amb"></i>Drop-off</span>
+    <i class="sep"></i>
+    <span><em class="pill p-live">Runs today</em>checked 9 Dec</span>
+    <span><em class="pill p-ready">Drafted</em>Item 01 only</span>
+    <span><em class="pill p-plan">Plan</em>not built</span>
+    <span>Green dashed box = Odoo does it</span>
+    <span>Amber dashed box = drop-off</span>
+  </div>
+  <p class="small" style="margin:-16px 0 18px">Top to bottom: traffic, the toolkit page, the booking, then Odoo. Hover or click a box to follow its lines.</p>
+
+<section class="band"><div class="bl"><span class="n">1</span><h2>Attract</h2><p>Six ways people find the toolkit. Plan only.</p></div><div class="fr six eq"><div class="nd " id="meta"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Facebook ad</h3><p>New campaign, Feed only. 1 toolkit ad a month, run as a Page post.</p><ul><li>Leads with 05 CAS Sample Reports + 06 2307 tie-out (BIR CAS)</li><li>No e-invoicing text in the ad (D3)</li></ul><p class="ft">Next step: approve D3 and D5 (US$15 a day)</p></div><div class="nd " id="social"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Organic social</h3><p>Shorts on Reels, TikTok and YT Shorts. LinkedIn: the guide as a document post.</p><ul><li>Item 11: three "E-invoicing in 3 minutes" shorts</li><li>LinkedIn: 1 template a week</li></ul></div><div class="nd " id="groups"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>FB groups + Messenger</h3><p>A tip + the toolkit page link. A "TOOLKIT" reply gets the page link only.</p><ul><li>Decision D9</li></ul><p class="ft">Next step: approve D9 before posting in groups</p></div><div class="nd " id="firms"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Accounting firms</h3><p>Item 14 Client Kit, handed to partner firms for their clients.</p><ul><li>Briefing PDF + client email + self-check link</li><li>Decision D7</li></ul><p class="ft">Next step: approve D7 before the kit goes to partner firms</p></div><div class="nd " id="search"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Search + site</h3><p>Open pages Google and AI answers can find. A line under the lander forms.</p><ul><li>No form, so every item can be found and shared</li><li>Decision D4 (live site change)</li></ul><p class="ft">Next step: approve D4, it is a live site change</p></div><div class="nd " id="emails"><p class="k">Traffic</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Odoo emails</h3><p>Toolkit links inside the All-Leads December emails, where the topic matches.</p><ul><li>Are you covered? → 02 + 01</li><li>2307 and quarter-end → 06 + 05</li><li>Each email is sent once (drafts #7 to #19, D10)</li></ul><p class="ft">Full list in the table below</p></div></div></section>
+<section class="band"><div class="bl"><span class="n">2</span><h2>Land</h2><p>One open library, 14 items. Plan only.</p></div><div class="fr"><div class="nd key s4" id="page"><p class="k">Page</p><p class="st"><em class="pill p-plan">Plan · not built yet (D4)</em></p><h3>Toolkit page on technext.asia</h3><p>One open library, 14 items. Filter by pack: Accountant, Owner, Finance Team, Online Seller, Accounting Firm.</p><ul><li>Files on technext.asia; templates also as Google Sheets "make a copy"; videos on YouTube, embedded</li><li>Pack contents in the table below</li></ul><p class="ft">Next step: build the page on technext.asia once D4 is approved</p></div></div></section>
+<section class="band"><div class="bl"><span class="n">3</span><h2>Open</h2><p>No form and no personal data. Item 01 drafted, the rest to build.</p></div><div class="fr g110"><div class="nd s4" id="open"><p class="k">Step</p><p class="st"><em class="pill p-ready">Item 01 drafted</em></p><h3>Open or download any item</h3><p>No form and no personal data. 14 items, built in 3 sets.</p><ul><li>Set 1: 05, 06, 01, 02, 10 + the toolkit page</li><li>Set 2: 03, 04, 07, 08, 09, 11</li><li>Set 3: 12, 13, 14</li><li>Every item: checked by our BIR Compliance Expert, "facts as of" date, sample data only</li></ul><p class="ft">Next step: finish Set 1 first: 05, 06, 01, 02, 10 and the toolkit page</p></div><div class="cl"><div class="nd " id="count"><p class="k">Counted, no personal data</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>ToolkitDownload counted</h3><p>One anonymous event per item: site analytics + a Meta custom event. Never a Meta "Lead".</p><ul><li>Meta pixel fires only after cookie Accept</li><li>Keeps the Leads campaigns optimising for bookings</li><li>Target: 2+ items opened per visit</li><li>Item cut: fewer than 1 in 20 visits open it, after 500 visits</li></ul></div><div class="nd warn" id="leave"><p class="k">Drop-off</p><h3>Reads and leaves</h3><p>No record kept. Nothing to follow up.</p><ul><li>By design: no sign-up (owner, 9 Dec)</li><li>Only the anonymous count shows they came</li></ul></div></div></div></section>
+<section class="band"><div class="bl"><span class="n">4</span><h2>Ask</h2><p>The button at the end of every item.</p></div><div class="fr"><div class="nd s4" id="ask"><p class="k">Step</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Talk to BIR Expert Adviser</h3><p>The button at the end of every item.</p><ul><li>Link: technext.odoo.com/appointment/2?utm_source=bir-toolkit&amp;utm_content=&lt;item&gt;</li><li>Example: utm_content=01-field-guide</li></ul></div></div></section>
+<section class="band"><div class="bl"><span class="n">5</span><h2>Book</h2><p>Runs today on the Odoo booking page.</p></div><div class="fr"><div class="nd s4" id="odoo"><p class="k">Page</p><p class="st"><em class="pill p-live">Runs today · checked 9 Dec</em></p><h3>Odoo booking page</h3><p>Pick a date + time. 15-minute call, a time every 30 minutes, one client per time.</p><ul><li>The same booking page every ad, email and site button uses today</li><li>Bookings need at least 1 hour notice</li><li>The item code rides along in utm_content</li></ul></div></div></section>
+<section class="band"><div class="bl"><span class="n">6</span><h2>Details</h2><p>Lead gate: email + mobile first, then real name and company.</p></div><div class="fr g110"><div class="nd s4" id="form"><p class="k">Step</p><p class="st"><em class="pill p-live">Runs today · checked 9 Dec</em></p><h3>Fill Out Your Details</h3><p>Lead gate: email + mobile first, then real name and company.</p><ul><li>Same form as every booking today</li><li>A Cloudflare check runs before the booking is saved</li><li>70%+ real is the target: passes the lead gate, not tagged junk</li></ul></div><div class="nd warn s2" id="fdrop"><p class="k">Drop-off</p><h3>Left at the details form</h3><p>No lead saved. Nothing to follow up.</p><ul><li>Not measured anywhere today</li></ul></div></div></section>
+<section class="band"><div class="bl"><span class="n">7</span><h2>Record</h2><p>Odoo fills in the lead. Plan only: the rules are not built yet.</p></div><div class="fr g110 eq"><div class="nd odoo s4" id="crm"><p class="k">Odoo does it · <em>odoo</em></p><p class="st"><em class="pill p-plan">Plan</em></p><h3>CRM lead, filled in by Odoo</h3><p>Source bir-toolkit and the item code saved on the lead. Tags, status and stage set by rules. Nobody has to touch it.</p><ul><li>Created by the booking, like every booking today</li><li>utm_content carries the item code onto the lead</li><li>Check it on the first real toolkit booking</li></ul><p class="ft">Next step: check the item code lands on the lead with the first real toolkit booking</p></div><div class="nd odoo s2" id="tagr"><p class="k">Odoo does it · <em>odoo</em></p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Item code sets the need tag</h3><p>An Odoo rule turns the tool they used into a need tag.</p><ul><li>09 Quotes → buying now</li><li>05 CAS reports → registering a CAS</li><li>06 2307 tie-out → quarter-end</li></ul><p class="ft">Full list in the table below. Next step: build the item-code rule in Odoo (not built)</p></div></div></section>
+<section class="band"><div class="bl"><span class="n">8</span><h2>Automate</h2><p>Emails by need, then nurture for leads who miss it. Plan only.</p></div><div class="fr g180 eq"><div class="nd s4" id="mails"><p class="k">Email</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Automated emails by need</h3><p>Confirmation + 3 reminders, plus a short prep email matched to the tool they used.</p><ul><li>Confirmation right away; reminders 1 day, 3 hours and 1 hour before the call (live today)</li><li>Prep email picked by the need tag: what to have ready for the call</li><li>Sent by Odoo, signed by the TechNext team</li></ul></div><div class="nd side s2" id="nurt"><p class="k">Follow-up</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Missed it or not ready: nurture</h3><p>Rebook email, then 3 emails in 5 days (day 1, 3, 5) and a monthly note. Stops on a booking, reply or unsubscribe.</p><ul><li>Odoo Marketing Automation, no hand-off</li><li>Plan only: see the lead nurture flowchart</li></ul><p class="ft">Next step: build it in Odoo Marketing Automation with the lead nurture flow</p></div></div></section>
+<section class="band"><div class="bl"><span class="n">9</span><h2>Qualified</h2><p>Goal: a lead ready for a written quote.</p></div><div class="fr"><div class="nd key s4" id="hq"><p class="k">Goal</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>High-quality lead, qualified by Odoo</h3><p>Booked, need known from the item, real company. A rule moves it to "Qualified"; nobody moves it by hand.</p><ul><li>Rule: booked a time + need tag set + lead gate passed + not tagged junk</li><li>The goal of the toolkit: a lead ready for a written quote</li><li>Plan only: needs the Odoo rule (not built)</li></ul><p class="ft">Next step: build the Qualified rule in Odoo (not built)</p></div></div></section>
+<section class="band"><div class="bl"><span class="n">10</span><h2>The 14 materials</h2><p>PDF, Excel / Sheets, HTML, video · 3 build sets.</p></div><div class="row"><div class="gr3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nd"><p class="k">Build sets</p><h3>What is in each set</h3><table class="tb w"><thead><tr><th>Set</th><th>Items</th><th>Status</th></tr></thead><tbody><tr><th>Set&nbsp;1</th><td>05 CAS Sample Reports · 06 2307 vs SAWT tie-out · 01 Field Guide · 02 Coverage Self-Check · 10 BIR Terms + the toolkit page</td><td><em class="pill p-ready">01 drafted</em> <em class="pill p-plan">Rest plan</em></td></tr><tr><th>Set&nbsp;2</th><td>03 8-Check Tracker · 04 Master Data Clean-up · 07 Month-End Close · 08 Marketplace Payout Recon · 09 Provider Quote Comparison · 11 shorts</td><td><em class="pill p-plan">Plan</em></td></tr><tr><th>Set&nbsp;3</th><td>12 walkthrough video · 13 masterclass · 14 Accounting Firm Client Kit</td><td><em class="pill p-plan">Plan</em></td></tr></tbody></table><p class="ft">Every item: checked by our BIR Compliance Expert, "facts as of" date, sample data only. 0 of 14 ready.</p></div><div class="nd"><p class="k">Packs on the toolkit page</p><h3>Filter by pack</h3><table class="tb w"><thead><tr><th>Pack</th><th>Items</th></tr></thead><tbody><tr><th>Accountant</th><td>05 · 06 · 07 · 10</td></tr><tr><th>Owner</th><td>02 · 01 · 09 · 11</td></tr><tr><th>Finance Team</th><td>03 · 04 · 07 · 12</td></tr><tr><th>Online Seller</th><td>02 · 08 · 01</td></tr><tr><th>Accounting Firm</th><td>14 · 10 · 05 · 06 · 13</td></tr></tbody></table></div></div></div></section>
+<section class="band"><div class="bl"><span class="n">11</span><h2>Detail behind the cards</h2><p>Traffic decisions, email links and the item code rule.</p></div><div class="row"><div style="display:flex;flex-direction:column;gap:20px;width:100%"><div class="nd"><p class="k">Traffic sources · full detail</p><table class="tb w"><thead><tr><th>Source</th><th>Detail</th><th>Decision</th><th>Next step</th></tr></thead><tbody><tr><th>Odoo emails</th><td>Are you covered? → 02 + 01 · Customer records, missing TINs → 04 · 2307 and quarter-end → 06 + 05 · Questions for e-invoicing providers → 09 · Month-end close → 07 · No separate toolkit list: each email is sent once (drafts #7 to #19)</td><td>D10</td><td>-</td></tr><tr><th>Facebook ad</th><td>Leads with 05 CAS Sample Reports + 06 2307 tie-out (BIR CAS) · No e-invoicing text in the ad (D3) · US$15 a day proposed (D5) · A new campaign: the active ads are not touched</td><td>D3, D5</td><td>Approve D3 (no e-invoicing text) and D5 (US$15 a day) before the ad is made</td></tr><tr><th>Organic social</th><td>Item 11: three "E-invoicing in 3 minutes" shorts · LinkedIn: 1 template a week</td><td>-</td><td>-</td></tr><tr><th>FB groups + Messenger</th><td>A tip + the toolkit page link. A "TOOLKIT" reply gets the page link only</td><td>D9</td><td>Approve D9 before posting in groups</td></tr><tr><th>Accounting firms</th><td>Briefing PDF + client email + self-check link</td><td>D7</td><td>Approve D7 before the kit goes to partner firms</td></tr><tr><th>Search + site</th><td>No form, so every item can be found and shared</td><td>D4 (live site change)</td><td>Approve D4: it is a live site change</td></tr></tbody></table></div><div class="gr3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nd"><p class="k">Item code → need tag</p><h3>Odoo rule (not built)</h3><table class="tb w"><thead><tr><th>Item code</th><th>Need tag</th></tr></thead><tbody><tr><th>09 Quotes</th><td>buying now</td></tr><tr><th>05 CAS reports</th><td>registering a CAS</td></tr><tr><th>06 2307 tie-out</th><td>quarter-end</td></tr><tr><th>04 Master data</th><td>data clean-up</td></tr><tr><th>08 Payouts</th><td>online seller</td></tr><tr><th>14 Firm kit</th><td>accounting firm</td></tr></tbody></table><p class="ft">Next step: build the item-code rule in Odoo (not built)</p></div><div class="nd"><p class="k">Ad and counting</p><h3>Numbers to watch</h3><table class="tb w"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><th>Toolkit booking cost (test guess)</th><td>US$10.88 or less · Ad 233 baseline, 30 Nov to 6 Dec</td></tr><tr><th>Items opened per visit (target)</th><td>2+</td></tr><tr><th>Item cut</th><td>Fewer than 1 in 20 visits open it, after 500 visits</td></tr><tr><th>Details form target</th><td>70%+ real</td></tr></tbody></table></div></div></div></div></section>
+<section class="band"><div class="bl"><span class="n">12</span><h2>Watch points</h2><p>Before and after it goes live.</p></div><div class="row"><div class="gr3"><div class="nd warn"><p class="k">Open decision</p><h3>Owner decisions D2 to D10 still open</h3><p>Items list, ad lead items, toolkit page on the live site, FB budget, link posts, firm kit, filing calendar, FB groups + Messenger, links in the All-Leads emails. Each build set goes live only after an owner yes and a check by our BIR Compliance Expert.</p></div><div class="nd warn"><p class="k">Stop rule</p><h3>Stop rule for the ad</h3><p>7 days or US$100 with 0 bookings, or more than US$20 per booking: pause. The first 7 days set the baseline.</p></div><div class="nd warn"><p class="k">Check</p><h3>Check utm_content on the first booking</h3><p>The item code must reach the CRM lead, or the rules can't set the need tag. Check it on the first real toolkit booking.</p></div><div class="nd"><p class="k">Why</p><h3>Why no sign-up</h3><p>Open items can spread through search, AI answers and sharing. Downloads are counted anonymously (ToolkitDownload), never as a Meta "Lead", so the Leads campaigns keep optimising for bookings.</p></div><div class="nd"><p class="k">Limit</p><h3>Facebook link-post limit</h3><p>The Page gets 2 link posts a month. The toolkit ad uses one of them, run as a Page post (D6).</p></div></div></div></section>
+  <div class="fn">
+    <div><h4>Runs today</h4><ul>
+      <li>The Odoo booking page and the details form (checked 9 Dec).</li>
+      <li>Booking confirmation and reminders 1 day, 3 hours and 1 hour before the call.</li>
+      <li>Nothing else in this flow is built yet.</li>
+    </ul></div>
+    <div><h4>Before it goes live</h4><ul>
+      <li>Owner decisions D2 to D10, then a yes per build set.</li>
+      <li>Each item checked by our BIR Compliance Expert.</li>
+      <li>Odoo rules: item code to need tag, and the Qualified rule.</li>
+    </ul></div>
+    <div><h4>How it is counted</h4><ul>
+      <li>Open library: no sign-up, the booking is the lead.</li>
+      <li>One anonymous ToolkitDownload event per item, never a Meta "Lead".</li>
+      <li>Stop rule: 7 days or US$100 with 0 bookings, or more than US$20 per booking.</li>
+    </ul></div>
+  </div>
+  <p class="small">Plan · 16 Dec 2026 · Internal, desktop view. Source: the BIR Toolkit lead magnet plan (updated 9 Dec 2026), technextmarketing.github.io/technext-lead-magnet-dec2026 · Chart built 14 Dec 2026.</p>
+</main>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [
+    ['meta','page','v','main'],['social','page','v','main'],['groups','page','v','main'],['firms','page','v','main'],['search','page','v','main'],
+    ['emails','open','vr','main','item link',{below:'page'}],
+    ['page','open','v','main','picks a tool'],
+    ['open','count','h','main','counted'],['open','leave','h','amb','leaves'],
+    ['open','ask','v','main','wants help'],['ask','odoo','v','main','utm per item'],['odoo','form','v','main','then the form'],
+    ['form','fdrop','h','amb','leaves'],['form','crm','v','main','booked'],
+    ['crm','tagr','h','main','item code'],['crm','mails','v','main'],['tagr','mails','v','main','need tag'],
+    ['mails','hq','v','main','need + booking set'],['mails','nurt','h','dash','no-show / not ready'],['nurt','hq','v','dash','rebooks or replies']
+  ];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect();
+    var l = r.left - c.left, t = r.top - c.top;
+    return { l:l, t:t, r:l + r.width, b:t + r.height, cx:l + r.width / 2, cy:t + r.height / 2, h:r.height };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+</body>
+</html>

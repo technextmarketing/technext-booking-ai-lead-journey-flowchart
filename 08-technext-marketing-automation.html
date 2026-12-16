@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Marketing automation | TechNext (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 16 Dec 2026: flowchart of the marketing automation map. Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:30px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+
+/* page 02 additions */
+.pill{font-style:normal}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 7px}
+.nd{overflow-wrap:break-word}
+.row.eq{align-items:stretch}
+.grp{display:flex;gap:30px;align-items:flex-start;flex:none}
+.eq .grp{align-items:stretch}
+.grp.rg{margin-left:auto}
+.sp{flex:none}
+.eq .col>.nd{flex:1}
+.gr3,.gr4{display:grid;gap:20px;align-items:stretch;width:100%}
+.gr3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb.w{margin-top:8px}
+.tb.w thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px 6px 0;border-bottom:1px solid var(--line)}
+.tb.w td,.tb.w tbody th{padding:8px 14px 8px 0}
+.tb.w tbody th{white-space:normal}
+.tb .pill{white-space:normal;line-height:1.3}
+.tb .num{text-align:right;font-weight:700;color:var(--ink);padding-left:12px}
+.lede+.lede{margin-top:10px}
+/* flow layout, marketing automation (16 Dec) */
+.band{padding:36px 0}
+.vs{display:flex;flex-direction:column;gap:72px;min-width:0}
+.rw{display:flex;gap:72px;align-items:flex-start}
+.rw.g-lbl{gap:104px}
+.rw>.nd,.rw>.stk,.rw>.sp2{flex:1 1 260px;min-width:220px;max-width:440px}
+.stk{display:flex;flex-direction:column;gap:30px}.stk>.nd{width:100%}.sp2{visibility:hidden;height:1px}
+.rw>.nd.wide{flex:1 1 100%;max-width:none}.chg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-top:4px}
+.chg div{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35}.chg b{font-size:12.5px}.chg span{color:var(--muted)}
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Automation flows">
+  <div class="nav-in">
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <ul>
+      <li><a href="./">Appointment Booking</a></li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-email">
+          <li><a href="02-technext-email-automated-template.html"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
+        </ul>
+      </li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
+      <li><a href="06-technext-ads-campaign.html">Ads Campaign</a></li>
+      <li><a href="07-technext-lead-magnet-toolkit.html">Lead Magnet Toolkit</a></li>
+      <li><a href="08-technext-marketing-automation.html" aria-current="page">Marketing Automation</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="cv" aria-label="Marketing automation flowchart">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <header class="hd">
+    <div>
+      <p class="eb">Plan · Marketing automation map</p>
+      <h1>24 jobs, <span class="hl">one Odoo database</span></h1>
+      <p class="lede">3 doors bring every lead into the Odoo CRM. Odoo follows up inside; Claude Code reads Odoo and runs the jobs outside. Nothing goes out without your OK.</p>
+      <p class="lede"><b>24</b> jobs in 6 engines · <b>1</b> runs today · <b>12</b> ready, need a schedule · <b>3</b> need your OK · <b>8</b> to build.</p>
+    </div>
+  </header>
+
+  <div class="leg">
+    <span><i class="ln"></i>Path</span>
+    <span><i class="ln dash"></i>Planned or side step</span>
+    <span><i class="ln amb"></i>Goes out after your OK</span>
+    <span><i class="ln grn"></i>Proof loop</span>
+    <i class="sep"></i>
+    <span><em class="pill p-live">Runs today</em>live</span>
+    <span><em class="pill p-ready">Ready</em>needs a schedule</span>
+    <span><em class="pill p-plan">Needs your OK</em>waiting on you</span>
+    <span><em class="pill p-gap">To build</em>not built</span>
+  </div>
+  <p class="small" style="margin:-16px 0 18px">Top: three doors bring leads into Odoo. Then the jobs, engine by engine. Green boxes run inside Odoo. Hover or click a box to follow its lines.</p>
+
+  <section class="band">
+    <div class="bl"><span class="n">1</span><h2>Three doors</h2><p>Nine places people find us. Three doors bring every lead into the Odoo CRM.</p></div>
+    <div class="vs"><div class="rw"><div class="nd wide" id="ch"><p class="k">Outside Odoo · where people find us</p><div class="chg"><div><b>technext.asia</b><span>Forms, 9 landers, BIR Toolkit</span></div><div><b>Google Search</b><span>Organic visits</span></div><div><b>Google Ads</b><span>Paused since 12 Nov</span></div><div><b>Meta Ads</b><span>FB + IG ads → booking page</span></div><div><b>Facebook</b><span>Posts via Buffer</span></div><div><b>Instagram</b><span>Posts via Buffer</span></div><div><b>LinkedIn</b><span>Posts via Buffer</span></div><div><b>YouTube</b><span>Nexi Explains</span></div><div><b>info@ email</b><span>Odoo mail alias</span></div></div></div></div><div class="rw"><div class="nd key" id="d1"><p class="k">Door 1</p><h3>Website forms</h3><p>/api/lead → crm.lead · email, mobile + company required</p></div><div class="nd key" id="d2"><p class="k">Door 2</p><h3>Booking page</h3><p>Odoo /book/c82cf8a9 · 30-min slots</p></div><div class="nd key" id="d3"><p class="k">Door 3</p><h3>Mail alias</h3><p>info@ → crm.lead</p></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">2</span><h2>Odoo CRM</h2><p>Odoo follows up inside: one record per person, rules fire on their own.</p></div>
+    <div class="vs"><div class="rw"><div class="nd odoo" id="appt"><p class="k">Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Appointments</h3><p>The booking page runs on Odoo Appointments.</p><ul><li>Discovery call, 30 min, 1 per slot</li><li>Meet link for the client</li><li>Sales + BIR adviser added</li><li>Booking → opportunity</li></ul></div><div class="nd odoo key" id="crm"><p class="k">Inside Odoo · technext.odoo.com · <em>odoo</em></p><p class="st"><em class="pill p-live">Runs today</em></p><h3>CRM: crm.lead, one record per person</h3><p>One database for every lead.</p><table class="tb"><tr><th>Source</th><td>UTM: Website, Paid Ads, Social, Email, Referral</td></tr><tr><th>Tags</th><td>Website · Web form · booking</td></tr><tr><th>Status</th><td>New → Reviewed → Contacted</td></tr><tr><th>Salesperson</th><td>set on every lead (rule 17)</td></tr><tr><th>Note</th><td>one internal note to hello@</td></tr></table></div><div class="nd odoo" id="rules"><p class="k">Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Automation rules, live</h3><table class="tb"><tr><th>Rule 2</th><td>To-Do for Sales</td></tr><tr><th>Rule 10</th><td>Sales + adviser on calls</td></tr><tr><th>Rule 11</th><td>auto-reply to enquiries</td></tr><tr><th>Rule 14</th><td>Meet link for client</td></tr><tr><th>Rule 15</th><td>thank client + tag lead</td></tr><tr><th>Rule 17</th><td>salesperson on new lead</td></tr><tr><th>Rule 21</th><td>Status → Reviewed</td></tr></table></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">3</span><h2>Claude Code runs the jobs</h2><p>Outside Odoo. It reads Odoo, runs the jobs below, and waits for you.</p></div>
+    <div class="vs"><div class="rw g-lbl"><div class="nd key" id="api"><p class="k">Bridge</p><p class="st"><em class="pill p-live">Reads: live</em></p><h3>Odoo JSON-2 API</h3><p>Claude Code reads Odoo here.</p><ul><li>Reads leads, UTM, activities: live</li><li>Writes status + tags: only on your yes</li></ul></div><div class="nd key" id="cc"><p class="k">Outside Odoo</p><h3>Claude Code + the AI team run the clock</h3><p>They read Odoo and run the jobs outside it.</p><ul><li>Skills review · Mon 10:05 · runs</li><li>Pixel daily task · paused · HQ board · off since 4 Oct</li><li>Morning page 07:00 · to build</li><li>Nightly read 23:00 · to build</li></ul></div><div class="nd" id="morning"><p class="k">Back to you</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Your morning, one page</h3><p>07:00 · reads Odoo, Meta, Google Ads, Buffer. Shows real leads, calls, cost per lead and what is waiting.</p><ul><li>Numbers on the source map are sample data</li></ul></div><div class="nd dc" id="gate"><p class="k">Decision · you approve</p><h3>Nothing goes out without your OK</h3><p>Images, post plans, email sends, page changes, ad launches, budget moves. One window at 10:00.</p></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">4</span><h2>Research + Leads</h2><p>Who to contact; what rivals and BIR changed.</p></div>
+    <div class="vs"><div class="rw"><div class="nd" id="j1"><p class="k">Job 1 · Research + Leads</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>New companies</h3><p>20 new PH + SG companies a day</p><ul><li>Tool: Razel agent (HQ) → Leads tab of the AI Marketing HQ sheet</li><li>When: Daily 09:10</li><li>OK: None (your rule)</li></ul></div><div class="nd" id="j2"><p class="k">Job 2 · Research + Leads</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Rival watch</h3><p>Competitor + offer watch: Odoo partners and BIR CAS / EIS providers, their ads and offers</p><ul><li>Tool: competitors skill, Meta Ad Library in Chrome</li><li>When: Fri 08:00</li><li>OK: None (report)</li></ul></div><div class="nd" id="j3"><p class="k">Job 3 · Research + Leads</p><p class="st"><em class="pill p-gap">To build</em></p><h3>BIR news</h3><p>BIR news watch: new RRs, RMCs, deadline news → alert + post idea</p><ul><li>Tool: Web search; Neil checks facts</li><li>When: Daily 06:30</li><li>OK: Neil checks before any post</li></ul></div><div class="nd" id="j4"><p class="k">Job 4 · Research + Leads</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Search demand</h3><p>Search demand: queries, ranks, clicks → keyword list for job 5</p><ul><li>Tool: Search Console in Chrome</li><li>When: Mon 07:30</li><li>OK: None (report)</li></ul></div></div><div class="rw"><div class="nd side" id="xa"><p class="k">Hand-off</p><h3>Weekly brief</h3><p>Jobs 1 to 4 feed one weekly brief.</p></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">5</span><h2>Content Engine</h2><p>Articles people search for; pages kept fresh.</p></div>
+    <div class="vs"><div class="rw"><div class="nd side" id="xb"><p class="k">Hand-off</p><h3>Top questions</h3><p>From the search demand (job 4): the questions people search for.</p></div></div><div class="rw"><div class="nd" id="j5"><p class="k">Job 5 · Content Engine</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Weekly article</h3><p>One article a week from the top search question</p><ul><li>Tool: technext-site-posts skill</li><li>When: Tue</li><li>OK: You OK the draft; verified, then live</li></ul></div><div class="nd" id="j6"><p class="k">Job 6 · Content Engine</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Page refresh</h3><p>Refresh one weak page a month</p><ul><li>Tool: seo-audit + ai-seo skills</li><li>When: 1st Mon</li><li>OK: You OK the change</li></ul></div><div class="nd" id="j8"><p class="k">Job 8 · Content Engine</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Toolkit update</h3><p>Update the BIR Toolkit when a rule changes</p><ul><li>Tool: lead-magnets skill, started by job 3</li><li>When: On trigger</li><li>OK: You + Neil</li></ul></div></div><div class="rw"><div class="nd" id="j7"><p class="k">Job 7 · Content Engine</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>AI visibility</h3><p>AI visibility: does ChatGPT, Perplexity or Gemini name TechNext for BIR CAS questions</p><ul><li>Tool: ai-discoverability-audit skill</li><li>When: Monthly</li><li>OK: None (report)</li></ul></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">6</span><h2>Social Studio</h2><p>Daily post, weekly reel, scheduled after approval.</p></div>
+    <div class="vs"><div class="rw"><div class="stk"><div class="nd" id="j9"><p class="k">Job 9 · Social Studio</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Post + drips</h3><p>One 3:4 post + 3 drips a day</p><ul><li>Tool: Pixel (technext-social-posts)</li><li>When: Daily 09:00</li><li>OK: Every image</li></ul></div><div class="nd" id="j10"><p class="k">Job 10 · Social Studio</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Nexi reel</h3><p>One Nexi reel a week</p><ul><li>Tool: nexi-video skill</li><li>When: Wed</li><li>OK: You OK the cut</li></ul></div></div><div class="nd" id="j11"><p class="k">Job 11 · Social Studio</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Plan + captions</h3><p>Plan + captions per platform at the best time</p><ul><li>Tool: Ralph (HQ)</li><li>When: Daily 08:00</li><li>OK: The plan</li></ul></div><div class="nd" id="j12"><p class="k">Job 12 · Social Studio</p><p class="st"><em class="pill p-plan">Needs your OK</em></p><h3>Buffer schedule</h3><p>Schedule approved posts to Buffer</p><ul><li>Tool: Buffer API (built, switched off 3 Oct)</li><li>When: After approval</li><li>OK: Your OK once to switch on; then only approved plans</li></ul></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">7</span><h2>Ad Engine</h2><p>New creatives, small tests, money to the winner.</p></div>
+    <div class="vs"><div class="rw"><div class="nd" id="j14"><p class="k">Job 14 · Ad Engine</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>New creatives</h3><p>3 new creatives a week from the winning angle</p><ul><li>Tool: ad-creative + technext-social-posts skills</li><li>When: Thu</li><li>OK: Every creative</li></ul></div><div class="nd" id="j15"><p class="k">Job 15 · Ad Engine</p><p class="st"><em class="pill p-plan">Needs your OK</em></p><h3>New ad set</h3><p>Launch tests as a new campaign + ad set, as a page post; active ads untouched</p><ul><li>Tool: Ads Manager</li><li>When: After approval</li><li>OK: Your yes per launch (spend)</li></ul></div><div class="nd" id="j13"><p class="k">Job 13 · Ad Engine</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Nightly read</h3><p>Nightly read: spend per ad (Meta + Google) against REAL Odoo leads per campaign</p><ul><li>Tool: Chrome today; read-only Meta token later; Odoo via JSON-2</li><li>When: Daily 23:00</li><li>OK: None (read-only)</li></ul></div><div class="nd" id="j16"><p class="k">Job 16 · Ad Engine</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Budget move</h3><p>Budget move: propose more for the winner, stop losers at the stop rule</p><ul><li>Tool: Job 13 numbers + written rules</li><li>When: Daily</li><li>OK: Your yes per move</li></ul></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">8</span><h2>Odoo Autopilot</h2><p>Reply in minutes, nurture for 5 days. All inside Odoo.</p></div>
+    <div class="vs"><div class="rw"><div class="sp2" aria-hidden="true"></div><div class="nd side" id="xc"><p class="k">Hand-off</p><h3>New lead or booking</h3><p>Every new record in the CRM starts here.</p></div><div class="nd odoo" id="j17"><p class="k">Job 17 · Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-live">Runs today</em></p><h3>Booking reply</h3><p>Booking reply, Meet link, booking tag, salesperson, follow-up To-Do</p><ul><li>Tool: Odoo automation rules 2, 10, 11, 14, 15, 17, 21</li><li>When: Instant</li><li>OK: None</li></ul></div><div class="stk"><div class="nd odoo" id="j18"><p class="k">Job 18 · Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-plan">Needs your OK</em></p><h3>Nurture 5 days</h3><p>Always-on nurture: 3 emails in 5 days (day 1, 3, 5), then monthly</p><ul><li>Tool: Odoo Marketing Automation (installed, not set up)</li><li>When: Always-on</li><li>OK: Your go + Marketing Automation access for Rico</li></ul></div><div class="nd odoo" id="j19"><p class="k">Job 19 · Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-gap">To build</em></p><h3>Recap + quote</h3><p>Call recap + quote follow-up emails</p><ul><li>Tool: Odoo templates + activities</li><li>When: After each call / quote</li><li>OK: Sales sends</li></ul></div><div class="nd odoo" id="j20"><p class="k">Job 20 · Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-gap">To build</em></p><h3>Monthly note</h3><p>Monthly note to all leads</p><ul><li>Tool: Odoo Email Marketing (Brevo credits ran out 14 Dec)</li><li>When: Monthly</li><li>OK: You OK each send</li></ul></div></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">9</span><h2>Lead Desk + Proof</h2><p>Leads sorted, slow ones chased, wins turned into proof.</p></div>
+    <div class="vs"><div class="rw"><div class="sp2" aria-hidden="true"></div><div class="stk"><div class="nd side" id="xd"><p class="k">Hand-off</p><h3>New lead</h3><p>A new record arrives in Odoo.</p></div><div class="nd" id="j23"><p class="k">Job 23 · Lead Desk + Proof · Meta → Odoo</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Comment → DM</h3><p>Comment a keyword on FB / IG → instant DM with the Toolkit + booking link</p><ul><li>Tool: Meta Business Suite automations (built in)</li><li>When: Always-on</li><li>OK: You OK the keyword + reply</li></ul></div></div><div class="nd" id="j21"><p class="k">Job 21 · Lead Desk + Proof · Claude → Odoo</p><p class="st"><em class="pill p-ready">Ready</em></p><h3>Lead sorter</h3><p>Lead sorter: every new record = real, test, spam or duplicate; bot-flood alarm</p><ul><li>Tool: prep.py rules, read-only today</li><li>When: 23:00 + 07:00</li><li>OK: You OK archiving</li></ul></div><div class="stk"><div class="nd odoo" id="j22"><p class="k">Job 22 · Inside Odoo · <em>odoo</em></p><p class="st"><em class="pill p-gap">To build</em></p><h3>24 h alert</h3><p>Real lead waiting 24 h with no sales action → alert</p><ul><li>Tool: Odoo scheduled automation rule</li><li>When: 10:00 + 16:00</li><li>OK: None (alert)</li></ul></div><div class="nd" id="j24"><p class="k">Job 24 · Lead Desk + Proof · Odoo + Claude</p><p class="st"><em class="pill p-gap">To build</em></p><h3>Proof loop</h3><p>After go-live: review + testimonial → anonymised case study → ad</p><ul><li>Tool: Odoo rule on stage Won + testimonial-collector / case-study-builder skills</li><li>When: 30 days after go-live</li><li>OK: Client consent + your OK</li></ul></div></div></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">10</span><h2>All 24 jobs</h2><p>Every job with its tool, timing, approval and link to Odoo.</p></div>
+    <div class="row"><div class="nd" style="width:100%"><p class="k">All 24 jobs</p><table class="tb w"><thead><tr><th>#</th><th>Job</th><th>Engine</th><th>Status</th><th>Tool</th><th>When</th><th>Approval</th><th>Next step</th><th>Link to Odoo</th></tr></thead><tbody><tr><th>1</th><td><b>New companies</b></td><td>Research + Leads</td><td><em class="pill p-ready">Ready</em></td><td>Razel agent (HQ) → Leads tab of the AI Marketing HQ sheet</td><td>Daily 09:10</td><td>None (your rule)</td><td>Restart HQ, fix folder path</td><td>Plan: import each company into the Odoo CRM as a sales prospect (tag "Prospect · AI research"), kept out of marketing lead counts</td></tr><tr><th>2</th><td><b>Rival watch</b></td><td>Research + Leads</td><td><em class="pill p-ready">Ready</em></td><td>competitors skill, Meta Ad Library in Chrome</td><td>Fri 08:00</td><td>None (report)</td><td>Weekly task, report into folder 26</td><td>Feeds new ad angles (job 14) and articles (job 5)</td></tr><tr><th>3</th><td><b>BIR news</b></td><td>Research + Leads</td><td><em class="pill p-gap">To build</em></td><td>Web search; Neil checks facts</td><td>Daily 06:30</td><td>Neil checks before any post</td><td>New scheduled task</td><td>Starts the Toolkit update (job 8) and a copy check of the Odoo nurture emails (job 18)</td></tr><tr><th>4</th><td><b>Search demand</b></td><td>Research + Leads</td><td><em class="pill p-ready">Ready</em></td><td>Search Console in Chrome</td><td>Mon 07:30</td><td>None (report)</td><td>Weekly task</td><td>Compared with Odoo leads whose source is Website, so pages are judged on leads, not clicks</td></tr><tr><th>5</th><td><b>Weekly article</b></td><td>Content Engine</td><td><em class="pill p-ready">Ready</em></td><td>technext-site-posts skill</td><td>Tue</td><td>You OK the draft; verified, then live</td><td>Weekly task, topics from job 4</td><td>Every article ends with the Odoo booking page → lead arrives with source Website</td></tr><tr><th>6</th><td><b>Page refresh</b></td><td>Content Engine</td><td><em class="pill p-ready">Ready</em></td><td>seo-audit + ai-seo skills</td><td>1st Mon</td><td>You OK the change</td><td>Monthly task</td><td>Page form → /api/lead, or booking page → Odoo CRM</td></tr><tr><th>7</th><td><b>AI visibility</b></td><td>Content Engine</td><td><em class="pill p-ready">Ready</em></td><td>ai-discoverability-audit skill</td><td>Monthly</td><td>None (report)</td><td>Monthly task</td><td>Visitors from AI answers land on technext.asia and enter Odoo through door 1 or 2</td></tr><tr><th>8</th><td><b>Toolkit update</b></td><td>Content Engine</td><td><em class="pill p-gap">To build</em></td><td>lead-magnets skill, started by job 3</td><td>On trigger</td><td>You + Neil</td><td>Link to job 3</td><td>Toolkit button → Odoo booking page (door 2)</td></tr><tr><th>9</th><td><b>Post + drips</b></td><td>Social Studio</td><td><em class="pill p-ready">Ready</em></td><td>Pixel (technext-social-posts)</td><td>Daily 09:00</td><td>Every image</td><td>Un-pause Pixel task, fix path</td><td>Images saved to Drive; the post link carries UTM tags → Odoo source Social Media</td></tr><tr><th>10</th><td><b>Nexi reel</b></td><td>Social Studio</td><td><em class="pill p-ready">Ready</em></td><td>nexi-video skill</td><td>Wed</td><td>You OK the cut</td><td>Weekly task</td><td>YouTube / Reels link with UTM tags → Odoo source Social Media</td></tr><tr><th>11</th><td><b>Plan + captions</b></td><td>Social Studio</td><td><em class="pill p-ready">Ready</em></td><td>Ralph (HQ)</td><td>Daily 08:00</td><td>The plan</td><td>Restart HQ</td><td>Picks the UTM-tagged link (booking page or site) for each post</td></tr><tr><th>12</th><td><b>Buffer schedule</b></td><td>Social Studio</td><td><em class="pill p-plan">Needs your OK</em></td><td>Buffer API (built, switched off 3 Oct)</td><td>After approval</td><td>Your OK once to switch on; then only approved plans</td><td>Batch 34 ends 31 Dec; January is empty</td><td>Posts go out with their UTM links, so every click that becomes a lead is traced in Odoo</td></tr><tr><th>13</th><td><b>Nightly read</b></td><td>Ad Engine</td><td><em class="pill p-ready">Ready</em></td><td>Chrome today; read-only Meta token later; Odoo via JSON-2</td><td>Daily 23:00</td><td>None (read-only)</td><td>Nightly task</td><td>Cost per real lead = ad spend ÷ Odoo leads with that utm_campaign; shown on the morning page</td></tr><tr><th>14</th><td><b>New creatives</b></td><td>Ad Engine</td><td><em class="pill p-ready">Ready</em></td><td>ad-creative + technext-social-posts skills</td><td>Thu</td><td>Every creative</td><td>Weekly task</td><td>Winning angle = the ad that brings the most REAL Odoo leads (job 13)</td></tr><tr><th>15</th><td><b>New ad set</b></td><td>Ad Engine</td><td><em class="pill p-plan">Needs your OK</em></td><td>Ads Manager</td><td>After approval</td><td>Your yes per launch (spend)</td><td>Stays a click on your yes</td><td>Ad link = Odoo booking page with utm_campaign + utm_content = ad id</td></tr><tr><th>16</th><td><b>Budget move</b></td><td>Ad Engine</td><td><em class="pill p-gap">To build</em></td><td>Job 13 numbers + written rules</td><td>Daily</td><td>Your yes per move</td><td>Write the stop rule (e.g. 7 days or US$100)</td><td>Judged on Odoo real leads and booked calls, not Meta form counts</td></tr><tr><th>17</th><td><b>Booking reply</b></td><td>Odoo Autopilot</td><td><em class="pill p-live">Runs today</em></td><td>Odoo automation rules 2, 10, 11, 14, 15, 17, 21</td><td>Instant</td><td>None</td><td>Keep</td><td>Inside Odoo: booking → opportunity → rules fire</td></tr><tr><th>18</th><td><b>Nurture 5 days</b></td><td>Odoo Autopilot</td><td><em class="pill p-plan">Needs your OK</em></td><td>Odoo Marketing Automation (installed, not set up)</td><td>Always-on</td><td>Your go + Marketing Automation access for Rico</td><td>Plan + drafts ready since 11 Dec</td><td>Inside Odoo: runs on crm.lead; stops on booking, reply, unsubscribe or a stage past Discovery</td></tr><tr><th>19</th><td><b>Recap + quote</b></td><td>Odoo Autopilot</td><td><em class="pill p-gap">To build</em></td><td>Odoo templates + activities</td><td>After each call / quote</td><td>Sales sends</td><td>Write 2 templates</td><td>Inside Odoo: activity after the call; follow-up on the Sales quotation</td></tr><tr><th>20</th><td><b>Monthly note</b></td><td>Odoo Autopilot</td><td><em class="pill p-gap">To build</em></td><td>Odoo Email Marketing (Brevo credits ran out 14 Dec)</td><td>Monthly</td><td>You OK each send</td><td>Move from Brevo to Odoo</td><td>Inside Odoo: Email Marketing sends to CRM leads (replaces Brevo); unsubscribes stay in Odoo</td></tr><tr><th>21</th><td><b>Lead sorter</b></td><td>Lead Desk + Proof</td><td><em class="pill p-ready">Ready</em></td><td>prep.py rules, read-only today</td><td>23:00 + 07:00</td><td>You OK archiving</td><td>Run with the morning refresh</td><td><b>Claude → Odoo.</b> Reads crm.lead via JSON-2; plan: write Status and tags back to Odoo, archive spam only on your OK</td></tr><tr><th>22</th><td><b>24 h alert</b></td><td>Lead Desk + Proof</td><td><em class="pill p-gap">To build</em></td><td>Odoo scheduled automation rule</td><td>10:00 + 16:00</td><td>None (alert)</td><td>Build as an Odoo rule</td><td><b>in Odoo.</b> Inside Odoo: lead with no done activity in 24 h → To-Do + note to hello@</td></tr><tr><th>23</th><td><b>Comment → DM</b></td><td>Lead Desk + Proof</td><td><em class="pill p-gap">To build</em></td><td>Meta Business Suite automations (built in)</td><td>Always-on</td><td>You OK the keyword + reply</td><td>The reel's own trick</td><td><b>Meta → Odoo.</b> DM link = Odoo booking page with utm_source=facebook|instagram, utm_medium=dm</td></tr><tr><th>24</th><td><b>Proof loop</b></td><td>Lead Desk + Proof</td><td><em class="pill p-gap">To build</em></td><td>Odoo rule on stage Won + testimonial-collector / case-study-builder skills</td><td>30 days after go-live</td><td>Client consent + your OK</td><td>Go-live list from Sales</td><td><b>Odoo + Claude.</b> Inside Odoo: stage Won starts the review request; the story feeds ads (job 14)</td></tr></tbody></table></div></div>
+  </section>
+  <section class="band">
+    <div class="bl"><span class="n">11</span><h2>Apps and shared inputs</h2><p>What Odoo has installed, what every job reads, and when you get a ping.</p></div>
+    <div class="row"><div style="display:flex;flex-direction:column;gap:20px;width:100%"><div class="nd odoo"><p class="k">Inside Odoo · <em>odoo</em></p><h3>Odoo apps</h3><table class="tb w"><thead><tr><th>App</th><th>State</th><th>Status</th></tr></thead><tbody><tr><th>CRM</th><td>live</td><td><em class="pill p-live">Runs today</em></td></tr><tr><th>Appointments</th><td>live</td><td><em class="pill p-live">Runs today</em></td></tr><tr><th>Studio</th><td>Status field live</td><td><em class="pill p-live">Runs today</em></td></tr><tr><th>Website</th><td>booking page</td><td><em class="pill p-live">Runs today</em></td></tr><tr><th>Email Marketing</th><td>to set up</td><td><em class="pill p-plan">Needs your OK</em></td></tr><tr><th>Marketing Automation</th><td>installed, not set up</td><td><em class="pill p-plan">Needs your OK</em></td></tr><tr><th>Sales</th><td>quotations</td><td><em class="pill p-ready">Ready</em></td></tr><tr><th>WhatsApp</th><td>demo account only</td><td><em class="pill p-gap">To build</em></td></tr></tbody></table></div><div class="gr3"><div class="nd side"><p class="k">Shared by every job</p><h3>House rules + skills</h3><p>/brand /audience /offers /competitors /bir-rules /seo /email /ads /nexi</p></div><div class="nd side"><p class="k">Shared by every job</p><p class="st"><em class="pill p-gap">To add</em></p><h3>Week's goal file</h3><p>Real leads, booked calls, budget cap. Every job reads it.</p></div><div class="nd side"><p class="k">Shared by every job</p><p class="st"><em class="pill p-live">Live</em></p><h3>Drive + HQ sheet</h3><p>Creatives, videos, the Leads tab and the task log.</p></div></div><div class="nd warn"><p class="k">Pings you only when</p><h3>Ten things need you</h3><p>Ad ready to launch · Spend over the day cap · Email ready to send · Post plan ready · Real lead waiting 24 h · Bot flood on the forms · BIR rule change · Behind on the week's goal · Page rewrite ready · Bad comment or review</p></div></div></div>
+  </section>
+  <div class="fn">
+    <div><h4>Runs today</h4><ul>
+      <li>Job 17: booking reply, Meet link, booking tag, salesperson, follow-up To-Do (Odoo rules 2, 10, 11, 14, 15, 17, 21).</li>
+      <li>Claude Code skills review, Mon 10:05.</li>
+      <li>Odoo CRM, Appointments, Studio status field and the booking page.</li>
+    </ul></div>
+    <div><h4>Waiting on you</h4><ul>
+      <li>3 jobs need your OK: Buffer schedule (12), new ad set (15), nurture 5 days (18).</li>
+      <li>Nurture also needs Marketing Automation access for Rico.</li>
+      <li>8 jobs are still to build: 3, 8, 16, 19, 20, 22, 23, 24.</li>
+    </ul></div>
+    <div><h4>House rules kept</h4><ul>
+      <li>Nothing goes out without your OK: images, post plans, email sends, page changes, ad launches, budget moves.</li>
+      <li>Active ads are never touched: tests launch as a new campaign + ad set.</li>
+      <li>Odoo writes (status, tags, archiving spam) only on your yes.</li>
+    </ul></div>
+  </div>
+  <p class="small">Plan · 16 Dec 2026 · Internal, desktop view. Source: TechNext Marketing Automation Map (technext-marketing-dashboard/automation-map.html). Morning page numbers on that map are sample data and are not shown here.</p>
+</main>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [
+    ['ch','d1','v','main'],['ch','d2','v','main'],['ch','d3','v','main'],
+    ['d1','crm','v','main'],['d2','crm','v','main'],['d3','crm','v','main'],
+    ['appt','crm','h','main','booking'],['crm','rules','h','main','rules fire'],
+    ['crm','api','v','dash','reads'],['api','cc','h','main','reads leads'],['cc','morning','h','dash','07:00'],['morning','gate','h','amb','10:00'],
+    ['cc','j1','v','main'],
+    ['j1','xa','v','main'],['j2','xa','v','main'],['j3','xa','v','main'],['j4','xa','v','main'],
+    ['j4','xb','vr','dash','top questions',{below:'xa'}],
+    ['xb','j5','v','main'],['xb','j6','v','main'],['xb','j8','v','dash'],
+    ['j5','j7','v','main'],['j6','j7','v','main'],['j8','j7','v','main'],
+    ['j9','j11','h','main'],['j10','j11','h','main'],['j11','j12','h','main','approved'],
+    ['j14','j15','h','amb','your OK'],['j15','j13','h','amb','ads run'],['j13','j16','h','dash','numbers'],
+    ['xc','j17','h','main'],['j17','j18','h','dash'],['j17','j19','h','dash'],['j17','j20','h','dash'],
+    ['xd','j21','h','main'],['j23','j21','h','dash'],['j21','j22','h','dash'],['j21','j24','h','dash'],
+    ['j24','j14','loop','grn','proof story feeds ads']
+  ];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect();
+    var l = r.left - c.left, t = r.top - c.top;
+    return { l:l, t:t, r:l + r.width, b:t + r.height, cx:l + r.width / 2, cy:t + r.height / 2, h:r.height };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+</body>
+</html>

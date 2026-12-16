@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Ads Campaign | TechNext (flowchart)</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 15 Dec 2026: flowchart of the automated marketing template. Desktop canvas only. Wires are drawn by JS from node positions. */
+:root{
+  --blue:#3167CA; --blue-700:#1E4691; --blue-300:#6FA0F5; --blue-100:#DDE7F8; --blue-050:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --muted:#77778F; --line:#E7E4E9; --alt:#FAF9FB; --paper:#fff;
+  --amber:#A96B00; --amber-050:#FDF6E9; --ok:#137A4A; --ok-050:#F1F9F4; --odoo:#714B67;
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 var(--font);color:var(--body);background:var(--alt);-webkit-font-smoothing:antialiased;padding:0;min-width:1640px;background:#fff}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+b,strong{color:var(--ink);font-weight:600}
+
+#cv{position:relative;width:100%;min-width:1640px;min-height:100vh;margin:0;padding:48px 72px 40px;background:#fff;
+  background-image:radial-gradient(#E4E2EA 1.1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+
+/* header */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
+.eb{font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hd h1{font-size:44px;line-height:1.08;font-weight:800;margin:12px 0 14px;max-width:980px}
+.hl{color:var(--blue)}
+.lede{max-width:900px;margin:0;font-size:16px;line-height:1.6}
+.logo{height:32px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 34px;font:500 12.5px var(--font);position:relative;z-index:2}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg .sep{width:1px;height:18px;background:var(--line)}
+.ln{width:30px;height:0;border-top:2px solid var(--blue);display:inline-block}
+.ln.dash{border-top:2px dashed var(--blue-300)}
+.ln.amb{border-top:2px dashed var(--amber)}
+.ln.grn{border-top:2px dashed var(--ok)}
+.pill{display:inline-block;font:600 10.5px/1 var(--font);padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-sample{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-live{background:var(--ok-050);color:var(--ok);border-color:#BFE3CF}
+
+/* bands */
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.band:first-of-type{border-top:0}
+.bl .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:800 14px/1 var(--display);background:#fff}
+.bl h2{font-size:21px;line-height:1.2;font-weight:800;margin:12px 0 6px}
+.bl p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;align-items:flex-start;gap:30px}
+.col{display:flex;flex-direction:column;gap:30px;flex:none}
+
+/* nodes */
+.nd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(31,31,61,.04),0 14px 30px -24px rgba(31,31,61,.35);position:relative}
+.nd.key{border-top:3px solid var(--blue)}
+.nd h3{font-size:15.5px;line-height:1.25;font-weight:700;margin:0 0 6px}
+.nd p{margin:0;font-size:13px;line-height:1.5}
+.nd p+p{margin-top:6px}
+.nd .k{font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.nd ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}
+.nd ul li{padding:4px 0;border-top:1px dashed #EEECF1;display:flex;gap:8px}
+.nd ul li:first-child{border-top:0}
+.nd ul li i{font-style:normal;font:700 11px/1.6 var(--font);color:var(--blue);min-width:18px}
+#n6 ul li i{min-width:38px}
+.bkd{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+.bkd h3{margin:0}
+.bkd-leaf{position:relative;flex:none;width:46px;height:52px;border-radius:9px;border:1px solid var(--line);background:#fff;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 14px -10px rgba(49,103,202,.6)}
+.bkd-leaf b{width:100%;height:14px;border-radius:8px 8px 0 0;background:var(--blue);color:#fff;font:800 8px/14px var(--display);letter-spacing:.12em;text-align:center}
+.bkd-leaf strong{font:800 22px/1.1 var(--display);color:var(--ink);margin-top:2px}
+.bkd-leaf em{position:absolute;left:50%;bottom:-4px;translate:-50% 0;rotate:-8deg;padding:1px 4px;border:1.5px solid #137A4A;border-radius:3px;background:#fff;
+  color:#137A4A;font:800 7.5px/1.2 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+.nd .ft{margin-top:8px;font-size:12px;color:var(--muted)}
+.nd.dc{background:var(--blue-050);border:1.5px solid #C9D9F4;border-radius:14px}
+.nd.dc .k{color:var(--blue-700)}
+.nd.side{border-style:dashed;border-color:#C9D9F4;box-shadow:none}
+.nd.warn{border-style:dashed;border-color:#F0DDB4;background:var(--amber-050);box-shadow:none}
+.nd.warn .k{color:var(--amber)}
+.nd.odoo{border:1.5px dashed #9BD1B3;background:var(--ok-050);box-shadow:none}
+.nd.odoo .k{color:var(--ok)}
+.nd.odoo .k em{font-style:normal;font:800 12.5px/1 var(--display);letter-spacing:-.01em;text-transform:none;color:var(--odoo);margin-left:2px}
+.nd.foc{padding:10px 14px}
+.nd.foc h3{font-size:14px;margin:0}
+.nd.foc p{font-size:12px;color:var(--muted);margin-top:2px}
+.nx{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.nx img{width:38px;height:38px;border-radius:50%;background:var(--blue-050);object-fit:cover;flex:none}
+.nx h3{margin:0}
+.nx span{display:block;font-size:12px;color:var(--muted)}
+
+/* chat card with Q1-Q5 */
+.chat{padding:16px 18px 14px}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.q{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.q > i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--font)}
+.q b{display:block;font:700 13.5px/1.3 var(--display);margin-bottom:2px}
+.q b em{font-style:normal;font-weight:600;color:var(--muted)}
+.q span{display:block;font-size:12.5px;line-height:1.45}
+.q small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.q + .q::before{content:"";position:absolute;left:26px;top:-15px;height:14px;border-left:2px solid var(--blue)}
+
+/* small table in a node */
+.tb{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;line-height:1.4}
+.tb th{font:700 11.5px/1.3 var(--font);color:var(--ink);text-align:left;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap}
+.tb td{padding:6px 0;vertical-align:top}
+.tb tr+tr th,.tb tr+tr td{border-top:1px dashed #EEECF1}
+
+/* wire labels */
+.wl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:600 11px/1 var(--font);padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #C9D9F4;color:var(--blue-700);white-space:nowrap}
+.wl.amb{border-color:#F0DDB4;color:var(--amber);background:var(--amber-050)}
+.wl.grn{border-color:#BFE3CF;color:var(--ok);background:var(--ok-050)}
+
+/* footer */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);position:relative;z-index:2}
+.fn h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.fn p,.fn li{font-size:12.5px;line-height:1.55;margin:0}
+.fn ul{margin:0;padding-left:16px}
+.small{font-size:12px;color:var(--muted);margin:18px 0 0;position:relative;z-index:2}
+@media print{body{background:#fff;padding:0}#cv{border:0}}
+/* highlight on hover / click (same idea as the dashboard flowcharts) */
+[data-card]{cursor:pointer;transition:opacity .25s ease,filter .25s ease,box-shadow .25s ease,outline-color .25s ease;outline:2px solid transparent;outline-offset:3px}
+.q[data-card]{outline-offset:1px}
+#cv.is-focus [data-card]:not(.is-sel):not(.is-link):not(.has-sel){opacity:.35;filter:saturate(.5)}
+#cv.is-focus .wl:not(.on){opacity:.2}
+#cv.is-focus .is-sel [data-card]{opacity:1!important;filter:none!important}
+.wl{transition:opacity .25s ease}
+[data-card].is-sel{outline-color:var(--blue);box-shadow:0 0 0 6px rgba(49,103,202,.12),0 22px 40px -18px rgba(49,103,202,.55);z-index:5;animation:selPulse 1.6s ease-out infinite}
+[data-card].is-link{box-shadow:0 0 0 1px #C9D9F4,0 18px 34px -22px rgba(49,103,202,.5)}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 rgba(49,103,202,.35),0 22px 40px -18px rgba(49,103,202,.55)}70%{box-shadow:0 0 0 12px rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}100%{box-shadow:0 0 0 0 rgba(49,103,202,0),0 22px 40px -18px rgba(49,103,202,.55)}}
+#wires path.w,#wires path.fl{transition:opacity .25s ease,stroke-width .25s ease}
+#cv.is-focus #wires path.w:not(.on){opacity:.15}
+#cv.is-focus #wires path.w.on{stroke-width:2.8}
+#wires path.fl{stroke-dasharray:0 240;stroke-linecap:round;stroke-width:5;animation:flowDots 4.4s linear infinite}
+#cv.is-focus #wires path.fl:not(.on){opacity:0}
+@keyframes flowDots{to{stroke-dashoffset:-240}}
+/* site nav */
+.nav .dd-btn.is-current{color:var(--blue-700)}
+.nav .dd-btn.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd a[aria-current="page"]{background:var(--blue-050)}
+.dd a[aria-current="page"] b{color:var(--blue-700)}
+.nav{position:sticky;top:0;z-index:50;min-width:1640px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:68px;padding:0 72px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{height:28px;width:auto;display:block}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:6px}
+.nav li{position:relative}
+.nav a,.nav .dd-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;border:0;background:none;cursor:pointer;
+  font:600 14.5px/1 var(--font);color:var(--body);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.nav a:hover,.nav .dd-btn:hover,.nav li.open > .dd-btn{color:var(--ink);background:var(--blue-050)}
+.nav a:focus-visible,.nav .dd-btn:focus-visible,.dd a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav > .nav-in > ul > li > a[aria-current="page"]{color:var(--blue-700)}
+.nav > .nav-in > ul > li > a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.dd-btn svg{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+li.open > .dd-btn svg{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 10px);left:50%;width:300px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 4px rgba(31,31,61,.04),0 24px 48px -20px rgba(31,31,61,.35);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+li.open > .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.nav ul.dd{display:block;margin:0}
+.dd li{display:block}
+.dd li + li{margin-top:2px}
+.dd a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:11px 12px;border-radius:10px;width:100%}
+.dd a b{font:600 14px/1.25 var(--font);color:var(--ink)}
+.dd a span{font:400 12.5px/1.4 var(--font);color:var(--muted,#6B6880)}
+.dd a:hover{background:var(--blue-050)}
+@media print{.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.dd,li.open > .dd,.dd-btn svg{transition:none}#wires path.fl{display:none}[data-card].is-sel{animation:none}}
+@media print{#wires path.fl{display:none}}
+
+/* page 02 additions */
+.pill{font-style:normal}
+.p-ready{background:var(--blue-050);color:var(--blue-700);border-color:#C9D9F4}
+.p-gap{background:var(--amber-050);color:var(--amber);border-color:#F0DDB4}
+.p-plan{background:#F3F2F6;color:#6B6880;border-color:#E2E0E8}
+.nd .st{margin:0 0 7px}
+.nd{overflow-wrap:break-word}
+.row.eq{align-items:stretch}
+.grp{display:flex;gap:30px;align-items:flex-start;flex:none}
+.eq .grp{align-items:stretch}
+.grp.rg{margin-left:auto}
+.sp{flex:none}
+.eq .col>.nd{flex:1}
+.gr3,.gr4{display:grid;gap:20px;align-items:stretch;width:100%}
+.gr3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb.w{margin-top:8px}
+.tb.w thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px 6px 0;border-bottom:1px solid var(--line)}
+.tb.w td,.tb.w tbody th{padding:8px 14px 8px 0}
+.tb.w tbody th{white-space:normal}
+.tb .pill{white-space:normal;line-height:1.3}
+.tb .num{text-align:right;font-weight:700;color:var(--ink);padding-left:12px}
+.lede+.lede{margin-top:10px}
+/* two-track flow layout (15 Dec) */
+.band{padding:36px 0}
+.tt{display:flex;gap:72px;align-items:flex-start}
+.trk{flex:1 1 0;min-width:0;display:flex;gap:56px;align-items:flex-start}
+.trk.eq{align-items:stretch}
+.trk>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.bk{flex:0 0 300px;margin-left:auto;display:flex;flex-direction:column;gap:72px}
+.bk>.nd{width:100%}
+/* page 06 additions */
+.gc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:84px;row-gap:26px;align-items:start;width:100%}
+.gc .ch{grid-row:1;font:700 10.5px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gc .crm{grid-column:3;grid-row:2 / span 8;align-self:stretch}
+.rw4{display:flex;gap:56px;align-items:flex-start;width:100%}
+.rw4>.nd{flex:1 1 260px;min-width:220px;max-width:440px}
+.cal{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-size:11.5px;margin-top:6px}
+.cal thead th{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 6px}
+.cal thead th:first-child{width:230px;text-align:left}
+.cal tbody th{text-align:left;font:700 12.5px/1.3 var(--font);color:var(--ink);padding:8px 8px 8px 0;vertical-align:middle}
+.cal tbody th span{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.cal td{height:44px;text-align:center;font:600 11px/1.25 var(--font);border-radius:8px;padding:4px 6px}
+.cal td.hi{background:var(--blue);color:#fff}
+.cal td.lo{background:var(--blue-050);color:var(--blue-700)}
+.cal td.ev{background:var(--ok-050);color:var(--ok);border:1px solid #BFE3CF}
+.cal td.cq{background:var(--amber-050);color:var(--amber);border:1px solid #F0DDB4}
+.cal td.e0{background:transparent}
+.cal-key{display:flex;gap:18px;flex-wrap:wrap}
+.cal-key i{display:inline-block;width:22px;height:10px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.cal-key i.hi{background:var(--blue)}.cal-key i.lo{background:var(--blue-050)}.cal-key i.ev{background:var(--ok-050);border:1px solid #BFE3CF}.cal-key i.cq{background:var(--amber-050);border:1px solid #F0DDB4}
+/* layout:start */
+#cv > :not(#wires):not(.wl){max-width:1520px;margin-left:auto;margin-right:auto}
+.nav-in{max-width:1664px;margin:0 auto}
+/* layout:end */
+/* pan:start */
+.nav{left:0;min-width:0!important;width:calc(100vw - var(--sbw,0px))}
+html.can-pan #cv{cursor:grab}
+html.can-pan #cv [data-card],html.can-pan #cv a{cursor:pointer}
+html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!important}
+.pan-hint{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(31,31,61,.45);font:600 12.5px/1 var(--font);color:var(--body);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pan-hint.on{opacity:1;transform:translate(-50%,0)}
+.pan-hint svg{width:16px;height:16px;color:var(--blue)}
+@media print{.pan-hint{display:none}}
+/* pan:end */
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Automation flows">
+  <div class="nav-in">
+    <a class="nav-logo" href="./" aria-label="TechNext, appointment booking flow"><img src="assets/logo-horizontal.png" alt="TechNext" width="140" height="28"></a>
+    <ul>
+      <li><a href="./">Appointment Booking</a></li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-email">Email Marketing
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-email">
+          <li><a href="02-technext-email-automated-template.html"><b>Automated Marketing Template</b><span>Scheduled template emails, day by day</span></a></li>
+          <li><a href="03-technext-email-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers an email</span></a></li>
+        </ul>
+      </li>
+      <li class="has-dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-wa">WhatsApp Message
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dd" id="dd-wa">
+          <li><a href="04-technext-whatsapp-marketing-drip.html"><b>Marketing Drip</b><span>Scheduled materials that keep the chat warm</span></a></li>
+          <li><a href="05-technext-whatsapp-ai-response.html"><b>AI Response</b><span>How the AI reads, reasons and answers a WhatsApp message</span></a></li>
+        </ul>
+      </li>
+      <li><a href="06-technext-ads-campaign.html" aria-current="page">Ads Campaign</a></li>
+      <li><a href="07-technext-lead-magnet-toolkit.html">Lead Magnet Toolkit</a></li>
+      <li><a href="08-technext-marketing-automation.html">Marketing Automation</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="cv" aria-label="2027 ads campaign plan flowchart">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <header class="hd">
+    <div>
+      <p class="eb">Plan · 2027 campaign plan</p>
+      <h1>Eight campaigns, <span class="hl">one path to a booked 2027 plan</span></h1>
+      <p class="lede">Each campaign brings a different buyer through its own door: a readiness scan, an assessment, a clinic, a roundtable or a launch event. Every lead lands in the Odoo CRM tagged with its campaign, moves to a paid first step, and counts toward one of four 2027 goals.</p>
+      <p class="lede"><b>Plan only: no 2027 campaign runs yet.</b> Budgets, owners and exact dates are still to set (see the open questions at the bottom).</p>
+      <p class="lede"><b>8</b> campaigns (4 always-on, 4 timed to events and launches) · <b>4</b> roundtable cities (Cebu Jan · BGC Feb · Davao Apr · Bacolod May) · <b>10%</b> partner referral fee, paid only on closed deals · <b>₱3.0M</b> to recover (proof + win-back, toward the 2027 plan) · <b>₱1.2M</b> marketing budget in all.</p>
+    </div>
+  </header>
+
+  <div class="leg">
+    <span><i class="ln"></i>Path</span>
+    <span><i class="ln dash"></i>Direct entry, no entry offer</span>
+    <i class="sep"></i>
+    <span><em class="pill p-plan">Plan</em>proposed, not built or running</span>
+  </div>
+  <p class="small" style="margin:-16px 0 18px">Read left to right: campaign, entry offer, Odoo CRM. Then the paid first step and the 2027 goal. Hover or click a box to follow its lines.</p>
+
+  <section class="band">
+    <div class="bl"><span class="n">1</span><h2>Campaign to Odoo CRM</h2><p>Eight campaigns, six entry offers. Every lead lands in the Odoo CRM with its campaign tag.</p></div>
+    <div class="gc">
+      <div class="ch" style="grid-column:1">1 · Campaign</div><div class="ch" style="grid-column:2">2 · Entry offer</div><div class="ch" style="grid-column:3">3 · Odoo does it</div>
+
+      <div class="nd" id="c6" style="grid-column:1;grid-row:2"><p class="k">Campaign 6 · all year · direct to CRM</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>6 · "Be the Right One"</h3><p>Organic thought leadership. No entry offer: leads arrive straight in the CRM.</p><ul><li>Audience: owners, CFOs and CIOs nationwide</li><li>LinkedIn posts by the MD, CTO and staff, SEO articles, phone-shot short videos, newsletter</li><li>Budget ₱180,000 · target 3 posts a week and 150 MQLs</li></ul></div>
+
+      <div class="nd" id="c1" style="grid-column:1;grid-row:3"><p class="k">Campaign 1 · Jan–Feb · Oct–Dec</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>1 · BIR compliance</h3><p>Beat Both Deadlines, then Second Wave.</p><ul><li>Peaks Jan–Feb (the ORUS deadline) and Oct–Dec (e-invoicing for medium businesses)</li><li>Audience: companies on computerized accounting and e-commerce sellers</li><li>Google Search ads, landing page, monthly webinars with accounting firms</li><li>Budget ₱300,000 · target 22 paid Readiness Checks</li></ul></div>
+      <div class="nd side" id="scan" style="grid-column:2;grid-row:3"><p class="k">Entry offer · from campaign 1</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Free readiness scan</h3><p>From a Search ad, the landing page or a webinar with an accounting firm.</p><ul><li>Next: the paid Readiness Check</li><li>Cost per scan: ₱2,000 or less</li></ul></div>
+
+      <div class="nd" id="c2" style="grid-column:1;grid-row:4"><p class="k">Campaign 2 · all year</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>2 · Partner referral engine</h3><p>Firms refer their clients to us.</p><ul><li>The referral program launches in March</li><li>Audience: clients of accounting and audit firms and banks' SME units</li><li>10% fee on the first engagement, paid only when a deal closes</li><li>Budget ₱200,000 · target 10 active partners, 16 referred deals</li></ul></div>
+      <div class="nd side" id="assess" style="grid-column:2;grid-row:4 / span 2"><p class="k">Entry offer · from campaigns 2 and 3</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Right-One or Rescue Assessment</h3><p>From a partner referral or a roundtable. Includes the ERP Rescue second-opinion call.</p><ul><li>Target: 14 assessments in 2027 (Q1 3 · Q2 4 · Q3 3 · Q4 4)</li><li>Roundtables: 8 assessments booked from 80 executives</li><li>Fee credit for re-engaged buyers may extend from 90 to 180 days (General Manager approval)</li><li>Never discounted</li></ul></div>
+
+      <div class="nd" id="c3" style="grid-column:1;grid-row:5"><p class="k">Campaign 3 · Jan · Feb · Apr · May</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>3 · Executive roundtables</h3><p>Breakfast briefings with live demos.</p><ul><li>Cebu (Jan), BGC (Feb), Davao (Apr), Bacolod (May)</li><li>Audience: owners and CFOs, co-hosted with vendors</li><li>Budget ₱240,000 · target 80 executives attending</li></ul></div>
+
+      <div class="nd" id="c5" style="grid-column:1;grid-row:6"><p class="k">Campaign 5 · quarterly</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>5 · Chamber clinics</h3><p>Chamber memberships in four regions.</p><ul><li>Audience: provincial family-owned businesses</li><li>Chambers in Cebu, Negros, Davao and Metro Manila</li><li>Budget ₱100,000 · target 6 clinics held</li></ul></div>
+      <div class="nd side" id="clinic" style="grid-column:2;grid-row:6"><p class="k">Entry offer · from campaign 5</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Free clinic</h3><p>"Digital Readiness and Process Bottleneck" for family-owned businesses.</p><ul><li>Target: 40 scans booked</li><li>Next: paid Readiness Check</li></ul></div>
+
+      <div class="nd" id="c4" style="grid-column:1;grid-row:7"><p class="k">Campaign 4 · all year · launch Oct–Dec</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>4 · Vendor co-marketing</h3><p>Joint events paid from vendor funds.</p><ul><li>Odoo and Shopify now; Acumatica and Salesforce from Q4</li><li>Vendor co-selling is the biggest channel: 30% of new deals (24 of 80)</li><li>Budget ₱0 (vendor funds pay) · target 4 joint events</li></ul></div>
+      <div class="nd side" id="joint" style="grid-column:2;grid-row:7"><p class="k">Entry offer · from campaign 4</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Joint webinar or launch event</h3><p>With Odoo, Shopify, Acumatica or Salesforce.</p><ul><li>Paid by vendor marketing funds (₱0 from our budget)</li><li>Target: 10 qualified Acumatica or Salesforce opportunities</li><li>Q4: launch events in BGC and Cebu</li></ul></div>
+
+      <div class="nd" id="c8" style="grid-column:1;grid-row:8"><p class="k">Campaign 8 · Jul–Sep · Oct–Dec</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>8 · "Aklan Hospitality Ready"</h3><p>First Aklan anchor client.</p><ul><li>Audience: resorts, hotels and F&amp;B groups</li><li>Offer: Odoo POS and procurement bundle</li><li>Budget ₱60,000 · target 1 anchor client, ₱2.1M Aklan pipeline</li></ul></div>
+      <div class="nd side" id="forum" style="grid-column:2;grid-row:8"><p class="k">Entry offer · from campaign 8</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Resort forum + GM visit</h3><p>Co-hosted with the resort association, backed by small Meta ads.</p><ul><li>Groundwork Jul–Sep, forum and push Oct–Dec</li><li>Boracay and Kalibo resorts, hotels and F&amp;B groups</li></ul></div>
+
+      <div class="nd" id="c7" style="grid-column:1;grid-row:9"><p class="k">Campaign 7 · all year · quarterly</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>7 · Proof and win-back</h3><p>Case studies + a win-back wave each quarter.</p><ul><li>Q1 ORUS late filers · Q2 ERP Rescue for buyers who chose a competitor · Q3 Year 1 results to lost leads · Q4 second-wave e-invoicing, plus Acumatica and Salesforce</li><li>Case studies only with the client's written permission</li><li>Budget ₱80,000 · target 5 case studies</li></ul></div>
+      <div class="nd side" id="winback" style="grid-column:2;grid-row:9"><p class="k">Entry offer · from campaign 7</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Win-back email + AE call</h3><p>"From Compliance to Transformation" emails, then an AE follow-up call.</p><ul><li>Who: lost leads, lost proposals and past clients; sprint clients get the Quick Start offer</li><li>Up to three touches over 90 days</li><li>Target: 60% of lost deals re-engaged within 90 days</li></ul></div>
+
+      <div class="nd odoo crm" id="crm"><p class="k">Odoo does it · <em>odoo</em></p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Odoo CRM lead, tagged by campaign</h3><p>Every lead keeps its campaign tag, so each campaign is judged on booked plans and recovered revenue, not clicks.</p><ul><li>One tag per campaign (1–8), set at entry</li><li>Referral leads also carry the partner, for the 10% fee on closed deals</li><li>Organic leads (campaign 6) arrive here directly from posts, articles, shorts and the newsletter</li><li>Each campaign has one number counted in Odoo CRM every month</li></ul>
+        <p class="k" style="margin-top:14px">Lost deals</p>
+        <table class="tb"><tr><th>Code every loss</th><td>within 2 business days: reason, competitor, price gap, decision date, next contact</td></tr><tr><th>Win-loss call</th><td>within 14 days for lost proposals of ₱500,000 or more</td></tr><tr><th>Recovered</th><td>re-engaged deals return to Stage 1 tagged "Recovered"</td></tr></table>
+        <p class="k" style="margin-top:14px">Recovery tracks (campaign 7)</p>
+        <table class="tb"><tr><th>Unconverted leads</th><td>monthly nurture from day 31, re-scored every 90 days</td></tr><tr><th>Stalled deals</th><td>value recap, a new contact in the buying team, a 30-minute second-opinion call</td></tr><tr><th>Lost on price</th><td>re-scope to a smaller first phase</td></tr><tr><th>Lost on timing</th><td>callback at the buyer's next budget cycle or BIR phase</td></tr><tr><th>Lost to a competitor</th><td>health-check offer at 90 and 180 days</td></tr><tr><th>Lost on platform fit</th><td>re-approach in Q4 when Acumatica and Salesforce launch</td></tr><tr><th>Past clients without TechNext Care</th><td>Care starter offer and an AI-readiness review</td></tr><tr><th>No reply after 3 touches</th><td>back to marketing nurture</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">2</span><h2>Paid first step</h2><p>The first thing a lead pays for. No fixed price is promised.</p></div>
+    <div class="rw4" style="margin-top:44px">
+      <div class="nd dc" id="check"><p class="k">Paid first step · campaigns 1, 2, 3, 5</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Paid Readiness Check</h3><p>The paid step after the free scan, clinic or assessment.</p><ul><li>Target: 40 paid Readiness Checks in 2027 (Q1 14 · Q2 10 · Q3 8 · Q4 8)</li><li>54 paid entry offers in all (checks + assessments); 43% go on to an implementation</li><li>Price set by scope; never discounted</li></ul></div>
+      <div class="nd dc" id="quick"><p class="k">Paid first step · campaign 7</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Quick Start</h3><p>For sprint clients ready for the next step after compliance.</p><ul><li>Q2 offer: "From compliance to transformation" Odoo Quick Start</li><li>Go-live: 8–12 weeks for a Quick Start; 3–8 weeks for integrations</li><li>Target: 23 implementations and integrations signed (Q1 3 · Q2 6 · Q3 6 · Q4 8)</li></ul></div>
+      <div class="nd dc" id="bundle"><p class="k">Paid first step · campaign 8</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Odoo POS + procurement bundle</h3><p>For resorts, hotels and F&amp;B groups.</p><ul><li>Q4 package: POS, procurement and chatbot bundles for Boracay and Kalibo</li><li>Build rule: provincial rollouts stay at 80% standard Odoo, 20% customization</li></ul></div>
+      <div class="nd dc" id="platform"><p class="k">Paid first step · campaign 4</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Platform project</h3><p>Odoo or Shopify now; Acumatica or Salesforce from the Oct–Dec launch.</p><ul><li>Every opportunity registered with the vendor</li><li>Q4: Acumatica and Salesforce launch events in BGC and Cebu</li><li>Target: first Acumatica or Salesforce project booked by December 2027</li></ul></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">3</span><h2>2027 goal</h2><p>Each paid first step counts toward one of four goals.</p></div>
+    <div class="rw4">
+      <div class="nd key" id="g2"><p class="k">2027 goal · fed by campaigns 2 and 3</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Pass the Month 9 investor gate</h3><p>Referral and roundtable pipeline.</p><ul><li>5 domestic clients signed by June 2027 (Month 9)</li><li>Releases the ₱15M second investor tranche</li><li>Also due: Davao and Bacolod Account Executives selling; 1 anchor case study per open region</li></ul></div>
+      <div class="nd key" id="g1"><p class="k">2027 goal · fed by campaigns 1, 2 and 7</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Book the 2027 plan</h3><p>Close Year 1 on plan and recover ₱3.0M.</p><ul><li>Bookings: ₱30M domestic in 2027, including ₱3.0M recovered from lost deals</li><li>₱105M qualified pipeline created</li><li>Year 1: ₱24M revenue, 8+ clients and 8 retainers by September 2027</li><li>By quarter: Q1 ₱4.5M · Q2 ₱6.5M · Q3 ₱8.0M · Q4 ₱11.0M</li></ul></div>
+      <div class="nd key" id="g3"><p class="k">2027 goal · fed by campaigns 5 and 8</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Grow the client + recurring base</h3><p>New provincial and hospitality clients.</p><ul><li>By December 2027: 14 active domestic clients, 12 TechNext Care retainers, NPS 40+</li><li>Aklan: first anchor client and ₱2.1M pipeline</li></ul></div>
+      <div class="nd key" id="g4"><p class="k">2027 goal · fed by campaign 4</p><p class="st"><em class="pill p-plan">Plan</em></p><h3>Launch the Year 2 platforms</h3><p>Acumatica and Salesforce, with vendor funds.</p><ul><li>By December 2027: partnerships signed; first project booked</li><li>Q3 gate: partner agreements signed and first consultants certified</li><li>Q4: opens Year 2 at ₱14M revenue for the quarter</li></ul></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">4</span><h2>2027 calendar</h2><p>When each campaign runs, month by month.</p></div>
+    <div class="row"><div class="nd" style="width:100%"><p class="k">Calendar · plan</p>
+      <table class="cal"><thead><tr><th>Campaign</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr></thead><tbody>
+        <tr><th>1 · BIR compliance always-on<span>Beat Both Deadlines, then Second Wave</span></th><td colspan="2" class="hi">Beat Both Deadlines</td><td colspan="7" class="lo">always-on: scans + monthly webinars</td><td colspan="3" class="hi">Second Wave</td></tr>
+        <tr><th>2 · Partner referral engine<span>Accounting, audit, tax, bank SME units</span></th><td colspan="12" class="lo">all year · 10% on closed deals</td></tr>
+        <tr><th>3 · Executive roundtables<span>Owners and CFOs</span></th><td class="ev">Cebu</td><td class="ev">BGC</td><td class="e0"></td><td class="ev">Davao</td><td class="ev">Bacolod</td><td class="e0" colspan="7"></td></tr>
+        <tr><th>4 · Vendor co-marketing<span>Odoo, Shopify · then Acumatica, Salesforce</span></th><td colspan="9" class="lo">joint webinars, vendor funds</td><td colspan="3" class="hi">Acumatica + Salesforce launch</td></tr>
+        <tr><th>5 · Chamber clinics<span>Provincial family-owned businesses</span></th><td colspan="3" class="cq">Q1 clinic</td><td colspan="3" class="cq">Q2 clinic</td><td colspan="3" class="cq">Q3 clinic</td><td colspan="3" class="cq">Q4 clinic</td></tr>
+        <tr><th>6 · "Be the Right One" organic<span>MD, CTO + staff on LinkedIn, SEO, shorts</span></th><td colspan="12" class="lo">all year · posts, articles, newsletter</td></tr>
+        <tr><th>7 · Proof and win-back<span>Case studies + one wave a quarter</span></th><td colspan="3" class="cq">Q1 wave</td><td colspan="3" class="cq">Q2 wave</td><td colspan="3" class="cq">Q3 wave</td><td colspan="3" class="cq">Q4 wave</td></tr>
+        <tr><th>8 · "Aklan Hospitality Ready"<span>Resorts, hotels, F&amp;B groups</span></th><td class="e0" colspan="6"></td><td colspan="3" class="lo">groundwork</td><td colspan="3" class="hi">push: forum + ads + GM visits</td></tr>
+      </tbody></table>
+      <p class="ft cal-key"><span><i class="hi"></i>Peak / launch</span><span><i class="lo"></i>Always-on</span><span><i class="ev"></i>Event</span><span><i class="cq"></i>Once in the quarter, month to set</span></p>
+    </div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">5</span><h2>Goal and numbers per campaign</h2><p>Detail behind each campaign box. Budget is the plan figure; ₱1.2M in all.</p></div>
+    <div class="row"><div style="display:flex;flex-direction:column;gap:20px;width:100%">
+      <div class="nd side"><p class="k">Funnel · all campaigns</p><p>500 MQLs → 200 scans, Strategy Calls and second-opinion calls → 54 paid entry offers → 23 implementations. 27% of scans and calls buy a paid entry offer.</p></div>
+      <div class="nd"><p class="k">Per campaign · plan</p><table class="tb w"><thead><tr><th>Campaign</th><th>Goal</th><th>Offer</th><th>Budget</th><th>Target</th></tr></thead><tbody>
+        <tr><th>1 · BIR compliance</th><td>Finish the compliance sprint (₱6.2M revenue since launch, 4 TechNext Care retainers, first implementation by March) and book the 2027 plan</td><td>Free readiness scan leading to a paid Readiness Check</td><td class="num">₱300,000</td><td>22 paid Readiness Checks (14 in Q1, 8 in Q4); cost per scan ₱2,000 or less</td></tr>
+        <tr><th>2 · Partner referral engine</th><td>Pass the Month 9 investor gate and book the 2027 plan</td><td>Right-One or Rescue Assessment</td><td class="num">₱200,000</td><td>10 active partners; 16 referred deals; Q1 gate (March): 6 accounting-firm referral partners signed</td></tr>
+        <tr><th>3 · Executive roundtables</th><td>Pass the Month 9 investor gate (5 domestic clients signed, which releases the ₱15M second tranche in June 2027)</td><td>Right-One Assessment and ERP Rescue second-opinion call</td><td class="num">₱240,000</td><td>80 executives attending; 8 assessments booked</td></tr>
+        <tr><th>4 · Vendor co-marketing</th><td>Launch the Year 2 platforms (Acumatica and Salesforce partnerships signed, first project booked by December)</td><td>Joint webinars and launch events</td><td class="num">₱0 (vendor funds pay)</td><td>4 joint events; 10 qualified Acumatica or Salesforce opportunities; first project booked</td></tr>
+        <tr><th>5 · Chamber clinics</th><td>Grow the client and recurring base (14 active domestic clients, 12 TechNext Care retainers, NPS 40+ by December)</td><td>Free "Digital Readiness and Process Bottleneck" clinic</td><td class="num">₱100,000</td><td>6 clinics held; 40 scans booked</td></tr>
+        <tr><th>6 · "Be the Right One"</th><td>Spend efficiently: marketing within ₱1.2M, 35% of pipeline from marketing and partners, cost per MQL ₱2,400 or less</td><td>None: organic leads go straight to the CRM</td><td class="num">₱180,000</td><td>3 posts a week; 150 MQLs from organic channels; 150 new LinkedIn followers a month</td></tr>
+        <tr><th>7 · Proof and win-back</th><td>Close Year 1 on plan (₱24M revenue, 8+ clients, 8 retainers by September) and recover ₱3.0M from lost deals</td><td>Case studies, win-back emails, AE follow-up calls</td><td class="num">₱80,000</td><td>5 case studies; 60% of lost deals re-engaged within 90 days; recovered bookings Q1 ₱0.3M · Q2 ₱0.7M · Q3 ₱0.9M · Q4 ₱1.1M</td></tr>
+        <tr><th>8 · "Aklan Hospitality Ready"</th><td>Grow the client base with a first Aklan anchor client</td><td>Odoo POS and procurement bundle</td><td class="num">₱60,000</td><td>1 anchor client; ₱2.1M Aklan pipeline</td></tr>
+      </tbody></table></div>
+    </div></div>
+  </section>
+
+  <section class="band">
+    <div class="bl"><span class="n">6</span><h2>Open questions</h2><p>To settle before the plan starts.</p></div>
+    <div class="row"><div class="gr3">
+      <div class="nd warn"><p class="k">Open</p><h3>Budgets and owners</h3><p>The plan names goals, timing and channels. The Sales and Marketing Strategy PDF sets a budget and one target for each campaign (₱1.2M in all). No owner is named per campaign yet.</p></div>
+      <div class="nd warn"><p class="k">Open</p><h3>Clinic and win-back months</h3><p>Chamber clinics and win-back waves are "once a quarter". Pick the month in each quarter so they don't land on a roundtable or a deadline push.</p></div>
+      <div class="nd warn"><p class="k">Open</p><h3>Free scan vs paid Readiness Check</h3><p>Write down where the free readiness scan stops and the paid Readiness Check starts, so the offer is the same on ads, the landing page and the webinars.</p></div>
+      <div class="nd warn"><p class="k">Open</p><h3>Referral agreements first</h3><p>The 10% fee is paid only on closed deals. Each partner needs a signed agreement and a referral tag in the Odoo CRM before the first referral comes in.</p></div>
+      <div class="nd side"><p class="k">Rule</p><h3>One CRM tag per campaign</h3><p>Tag every lead with its campaign at entry, so each campaign is judged on booked plans and recovered revenue, not on clicks.</p></div>
+      <div class="nd side"><p class="k">Rule</p><h3>House rules still apply</h3><p>"5 Days*" with the asterisk, no fixed prices, Odoo is never called free, and TechNext is not linked to BIR or any government office.</p></div>
+    </div></div>
+  </section>
+
+  <div class="fn">
+    <div><h4>Plan only</h4><ul>
+      <li>No 2027 campaign runs yet and nothing is built in Odoo for it.</li>
+      <li>Budgets, owners and exact dates are still to set.</li>
+    </ul></div>
+    <div><h4>What a lead goes through</h4><ul>
+      <li>Campaign, entry offer, Odoo CRM lead with its campaign tag, paid first step, 2027 goal.</li>
+      <li>Organic leads (campaign 6) skip the entry offer and land in the CRM directly.</li>
+    </ul></div>
+    <div><h4>House rules kept</h4><ul>
+      <li>No fixed price is promised; Odoo is never called free.</li>
+      <li>TechNext is not linked to BIR or any government office.</li>
+      <li>*5 Days is for standard technical deployments with clean, reconciled data ledgers. Bigger scopes take longer.</li>
+    </ul></div>
+  </div>
+  <p class="small">Plan · 16 Dec 2026 · Internal, desktop view. Source: the 2027 Campaign Plan (8 campaigns, shared 14 Dec 2026) and the 2027 Sales and Marketing Strategy · Chart built 14 Dec 2026.</p>
+</main>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), svg = document.getElementById('wires');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { main:'#3167CA', dash:'#6FA0F5', amb:'#A96B00', grn:'#137A4A' };
+  // [from, to, route, style, label, opts]
+  var W = [
+    ['c6','crm','h','dash','direct'],
+    ['c1','scan','h','main'],
+    ['c2','assess','h','main','referral'],
+    ['c3','assess','h','main','roundtable',{ty:'mid'}],
+    ['c5','clinic','h','main'],
+    ['c4','joint','h','main'],
+    ['c8','forum','h','main'],
+    ['c7','winback','h','main'],
+    ['scan','crm','h','main'],
+    ['assess','crm','h','main'],
+    ['clinic','crm','h','main',null,{ty:'mid'}],
+    ['joint','crm','h','main',null,{ty:'mid'}],
+    ['forum','crm','h','main',null,{ty:'mid'}],
+    ['winback','crm','h','main',null,{ty:'mid'}],
+    ['crm','check','v','main','scan, clinic, assessment',{dy:-34}],
+    ['crm','quick','v','main','sprint client',{dy:-12}],
+    ['crm','bundle','v','main','resort / F&B',{dy:10}],
+    ['crm','platform','v','main','vendor lead',{dy:32}],
+    ['check','g2','v','main'],
+    ['check','g1','v','main'],
+    ['quick','g1','v','main'],
+    ['bundle','g3','v','main'],
+    ['platform','g4','v','main'],
+    ['platform','g3','v','main']
+  ];
+  function box(id){
+    var r = document.getElementById(id).getBoundingClientRect(), c = cv.getBoundingClientRect();
+    var l = r.left - c.left, t = r.top - c.top;
+    return { l:l, t:t, r:l + r.width, b:t + r.height, cx:l + r.width / 2, cy:t + r.height / 2, h:r.height };
+  }
+  function rounded(p, rad){
+    var d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length - 1; i++){
+      var a = p[i-1], b = p[i], c = p[i+1];
+      var l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]);
+      if (!l1 || !l2){ continue; }
+      var r = Math.min(rad, l1 / 2, l2 / 2);
+      var p1 = [b[0] + (a[0]-b[0]) * r / l1, b[1] + (a[1]-b[1]) * r / l1];
+      var p2 = [b[0] + (c[0]-b[0]) * r / l2, b[1] + (c[1]-b[1]) * r / l2];
+      d += ' L' + p1[0] + ' ' + p1[1] + ' Q' + b[0] + ' ' + b[1] + ' ' + p2[0] + ' ' + p2[1];
+    }
+    var e = p[p.length - 1];
+    return d + ' L' + e[0] + ' ' + e[1];
+  }
+  function midPoint(p){
+    var segs = [], tot = 0;
+    for (var i = 1; i < p.length; i++){ var L = Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); segs.push(L); tot += L; }
+    var half = tot / 2;
+    for (var j = 0; j < segs.length; j++){
+      if (half <= segs[j]){ var f = segs[j] ? half / segs[j] : 0; return [p[j][0] + (p[j+1][0]-p[j][0]) * f, p[j][1] + (p[j+1][1]-p[j][1]) * f]; }
+      half -= segs[j];
+    }
+    return p[0];
+  }
+  function draw(){
+    svg.innerHTML = '';
+    [].forEach.call(cv.querySelectorAll('.wl'), function(n){ n.remove(); });
+    svg.setAttribute('width', cv.offsetWidth); svg.setAttribute('height', cv.offsetHeight);
+    var defs = document.createElementNS(NS, 'defs');
+    Object.keys(COL).forEach(function(k){
+      var m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', 'ah-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pa.setAttribute('fill', COL[k]);
+      m.appendChild(pa); defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    W.forEach(function(w, idx){
+      var A = box(w[0]), B = box(w[1]), route = w[2], st = w[3] || 'main', lab = w[4], o = w[5] || {}, p;
+      if (route === 'h'){
+        var srcR = o.fromEdge ? box(o.fromEdge).r : A.r;
+        var ty = o.ty === 'mid' ? B.cy : B.t + 34;
+        var fy = o.fy === 'to' ? ty : (o.fy === 'mid' ? A.cy : A.t + 34);
+        if (o.fy === 'to') ty = B.cy, fy = B.cy;
+        var x1 = o.fromEdge ? srcR : A.r, x2 = B.l - 2, xm = x1 + (x2 - x1) / 2;
+        p = Math.abs(fy - ty) < 1 ? [[x1, fy], [x2, ty]] : [[x1, fy], [xm, fy], [xm, ty], [x2, ty]];
+      } else if (route === 'v'){
+        var ym = A.b + (B.t - A.b) / 2 + (o.dy || 0);
+        p = [[A.cx, A.b], [A.cx, ym], [B.cx, ym], [B.cx, B.t - 2]];
+      } else if (route === 'd'){
+        p = [[A.cx, A.b], [B.cx, B.t - 2]];
+      } else if (route === 'side'){
+        var xs = A.l - 18;
+        p = [[A.l, A.b - 22], [xs, A.b - 22], [xs, B.cy], [B.l - 2, B.cy]];
+      } else if (route === 'back'){
+        p = [[A.l, A.cy], [B.cx, A.cy], [B.cx, B.b + 2]];
+      } else if (route === 'vr'){
+        var xr = A.r + 22, yb = (box(o.below).b + B.t) / 2;
+        p = [[A.r, A.cy], [xr, A.cy], [xr, yb], [B.cx, yb], [B.cx, B.t - 2]];
+      } else if (route === 'loop'){
+        var yl = Math.max(A.b, B.b) + 26;
+        p = [[A.cx, A.b], [A.cx, yl], [B.cx, yl], [B.cx, B.b + 2]];
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', rounded(p, 12)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', COL[st]);
+      path.setAttribute('stroke-width', st === 'main' ? '2' : '1.6'); path.setAttribute('stroke-linecap', 'round');
+      if (st !== 'main') path.setAttribute('stroke-dasharray', '6 5');
+      path.setAttribute('marker-end', 'url(#ah-' + st + ')');
+      path.setAttribute('class', 'w'); path.setAttribute('data-a', w[0]); path.setAttribute('data-b', w[1]);
+      svg.appendChild(path);
+      var fl = document.createElementNS(NS, 'path');
+      fl.setAttribute('d', path.getAttribute('d')); fl.setAttribute('fill', 'none'); fl.setAttribute('stroke', COL[st]);
+      fl.setAttribute('class', 'fl'); fl.setAttribute('data-a', w[0]); fl.setAttribute('data-b', w[1]);
+      fl.style.animationDelay = (-(idx * 1.37) % 4.4) + 's';
+      svg.appendChild(fl);
+      if (lab){
+        var mp = midPoint(p), s = document.createElement('span');
+        s.className = 'wl' + (st === 'amb' ? ' amb' : st === 'grn' ? ' grn' : '');
+        s.setAttribute('data-a', w[0]); s.setAttribute('data-b', w[1]);
+        s.textContent = lab; s.style.left = mp[0] + 'px'; s.style.top = mp[1] + 'px';
+        cv.appendChild(s);
+      }
+    });
+  }
+  // highlight: hover previews, click locks, click again / empty space / Esc clears
+  var hover = null, sel = null;
+  W.forEach(function(w){ [w[0], w[1]].forEach(function(id){ var el = document.getElementById(id); if (el) el.setAttribute('data-card', ''); }); });
+  function paint(){
+    var f = hover || sel;
+    cv.classList.toggle('is-focus', !!f);
+    [].forEach.call(cv.querySelectorAll('[data-card]'), function(el){ el.classList.remove('is-sel', 'is-link', 'has-sel'); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){ el.classList.remove('on'); });
+    if (!f) return;
+    var fe = document.getElementById(f); fe.classList.add('is-sel');
+    var par = fe.parentElement && fe.parentElement.closest('[data-card]'); if (par) par.classList.add('has-sel');
+    var ids = [f]; [].forEach.call(fe.querySelectorAll('[data-card]'), function(k){ ids.push(k.id); });
+    [].forEach.call(cv.querySelectorAll('#wires path, .wl'), function(el){
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b'), ia = ids.indexOf(a) > -1, ib = ids.indexOf(b) > -1;
+      if (ia || ib){ el.classList.add('on'); var o = document.getElementById(ia ? b : a); if (o && !(ia && ib)) o.classList.add('is-link'); }
+    });
+  }
+  function cardOf(t){ var c = t.closest && t.closest('[data-card]'); return c ? c.id : null; }
+  cv.addEventListener('mouseover', function(e){ var id = cardOf(e.target); if (id !== hover){ hover = id; paint(); } });
+  cv.addEventListener('mouseleave', function(){ hover = null; paint(); });
+  cv.addEventListener('click', function(e){ var id = cardOf(e.target); sel = (id && id !== sel) ? id : null; paint(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ sel = null; hover = null; paint(); } });
+  function go(){ draw(); paint(); requestAnimationFrame(function(){ draw(); paint(); }); }
+  // nav dropdown: hover on mouse, click / Enter / Space / arrows on keyboard, Esc or outside click closes
+  [].forEach.call(document.querySelectorAll('.nav .has-dd'), function(li){
+    var btn = li.querySelector('.dd-btn'), t, hov = false;
+    function set(on){ li.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ hov = true; clearTimeout(t); set(true); });
+    li.addEventListener('mouseleave', function(){ hov = false; t = setTimeout(function(){ set(false); }, 160); });
+    btn.addEventListener('click', function(){ set(hov ? true : !li.classList.contains('open')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); set(true); var a = li.querySelector('.dd a[href]'); if (a) a.focus(); } });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ set(false); btn.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function(e){ if (!li.contains(e.target)) set(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.addEventListener('load', go); window.addEventListener('resize', go);
+})();
+</script>
+<script>/* pan:start */
+(function(){
+  var root = document.documentElement, cv = document.getElementById('cv'), hint;
+  function wide(){ return root.scrollWidth > window.innerWidth + 2; }
+  function check(){
+    root.classList.toggle('can-pan', true);
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    if (wide() && !sessionStorage.getItem('panHintSeen')){
+      if (!hint){
+        hint = document.createElement('div'); hint.className = 'pan-hint'; hint.setAttribute('role', 'status');
+        hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M3 8l2.5-2.5M3 8l2.5 2.5M13 8l-2.5-2.5M13 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag the canvas to move sideways';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(function(){ hint.classList.add('on'); });
+      setTimeout(function(){ if (hint) hint.classList.remove('on'); }, 4200);
+      sessionStorage.setItem('panHintSeen', '1');
+    }
+  }
+  var down = null, moved = false;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('[data-card],a,button,input,select,textarea,.wl')) return;
+    down = { x:e.clientX, y:e.clientY, sx:window.scrollX, sy:window.scrollY }; moved = false;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved){ moved = true; root.classList.add('is-panning'); var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+    window.scrollTo(down.sx - dx, down.sy - dy);
+    e.preventDefault();
+  });
+  function end(){ if (!down) return; down = null; root.classList.remove('is-panning'); }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end); window.addEventListener('blur', end);
+  // a drag must not also count as a click (it would clear a selected card)
+  cv.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cv.addEventListener('dragstart', function(e){ if (!e.target.closest('a')) e.preventDefault(); });
+  check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+})();
+/* pan:end */</script>
+</body>
+</html>
