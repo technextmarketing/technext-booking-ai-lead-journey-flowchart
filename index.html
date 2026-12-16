@@ -188,6 +188,39 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
 .pan-hint svg{width:16px;height:16px;color:var(--blue)}
 @media print{.pan-hint{display:none}}
 /* pan:end */
+/* preview:start */
+.nd[data-pv]{cursor:pointer}
+.nd[data-pv]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pv-hint{position:absolute;top:-11px;right:12px;z-index:6;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 8px;border-radius:999px;background:var(--blue);color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 6px 14px -6px rgba(49,103,202,.7);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;pointer-events:none}
+.pv-hint svg{width:11px;height:11px}
+.nd[data-pv]:hover:not(:has(.nd[data-pv]:hover))>.pv-hint,.nd[data-pv]:focus-visible>.pv-hint,.nd[data-pv].pv-open>.pv-hint{opacity:1;transform:none}
+.pv{position:fixed;top:0;right:0;bottom:0;width:max(560px,50vw);z-index:200;background:#fff;border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(31,31,61,.35);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.pv.on{transform:none;visibility:visible}
+.pv-head{padding:18px 20px 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.pv-k{grid-column:1;margin:0;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.pv-t{grid-column:1;margin:0;font:800 19px/1.25 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);letter-spacing:-.01em;outline:0}
+.pv-u{grid-column:1;margin:0;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--muted);word-break:break-all}
+.pv-act{grid-column:2;grid-row:1 / span 3;display:flex;gap:8px;align-items:center}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pv-btn svg{width:14px;height:14px}
+.pv-btn.ghost{background:#fff;color:var(--blue)}
+.pv-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pv-x:hover,.pv-btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.pv-x svg{width:16px;height:16px}
+.pv-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:#FAF9FB}
+.pv-tabs:empty{display:none}
+.pv-tab{font:600 12.5px/1 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.pv-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pv-note{margin:12px 20px 0;padding:10px 12px;border-radius:10px;background:#EAF0FB;color:#1E4691;font:13px/1.5 Inter,system-ui,sans-serif}
+.pv-note:empty{display:none}
+.pv-body{position:relative;flex:1;min-height:0;margin:12px 20px 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F6F8FC}
+.pv-body iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.pv-body .pv-img{position:absolute;inset:0;overflow:auto}
+.pv-body .pv-img img{display:block;width:100%;height:auto}
+.pv-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:13px Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.pv{transition:none}.pv-hint{transition:none}}
+@media print{.pv,.pv-hint{display:none!important}}
+/* preview:end */
 </style>
 </head>
 <body>
@@ -607,6 +640,102 @@ html.is-panning,html.is-panning *{cursor:grabbing!important;user-select:none!imp
   window.addEventListener('load', go); window.addEventListener('resize', go);
 })();
 </script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script>/* preview:start */
+(function(){
+  var PV = {"n1": {"links": [{"t": "Booking page", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/"}]}, "n2": {"links": [{"t": "Calendar", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/"}]}, "n3": {"links": [{"t": "Times", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/"}]}, "n4": {"links": [{"t": "Details form", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#form"}]}, "n5": {"links": [{"t": "Details form", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#form"}]}, "n6": {"links": [{"t": "Booked", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#booked"}, {"t": "Slow reply", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#booked-slow"}, {"t": "Time just taken", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#booked-fail"}]}, "o1": {"title": "Lead and calendar event saved in Odoo", "links": [{"t": "Booked", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#booked"}], "note": "In the live version Odoo creates the lead in CRM and the calendar event at this step. They sit inside Odoo, so this shows the booking step in the sample."}, "n7": {"links": [{"t": "Tell us about your business", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#biz"}]}, "n8": {"links": [{"t": "Nexi questions", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#ai"}]}, "n9": {"links": [{"t": "Nexi questions", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#ai"}, {"t": "Auto-play", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#ai-auto"}]}, "chat": {"links": [{"t": "Chat with Nexi", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#chat"}, {"t": "Auto-play", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#ai-auto"}]}, "sum": {"links": [{"t": "Auto-play to the summary", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#ai-auto"}]}, "fu": {"links": [{"t": "Chat with Nexi", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#chat"}]}, "cb": {"links": [{"t": "Chat with Nexi", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#chat"}]}, "n15": {"links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}]}, "n16": {"links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}]}, "n17": {"links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}]}, "n18": {"links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}, {"t": "Sample quotation (PDF)", "u": "pv/sample-quotation-S00173.pdf", "k": "pdf"}]}, "o2": {"title": "Draft quotation created in Odoo", "links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}, {"t": "Sample quotation (PDF)", "u": "pv/sample-quotation-S00173.pdf", "k": "pdf"}], "note": "In the live version Odoo creates this as a draft quotation (sale order) for the adviser to check. This is the draft quotation in the sample."}, "n19": {"links": [{"t": "Confirmation", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#done-eis"}]}, "n20": {"links": [{"t": "Confirmation with the Meet details", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#done-eis"}], "note": "The call itself runs on Google Meet, so there is no page to show. The lead gets the Meet details on the confirmation page and by email."}, "x1": {"links": [{"t": "Automated emails", "u": "02-technext-email-automated-template.html", "w": 1640}, {"t": "WhatsApp drip", "u": "04-technext-whatsapp-marketing-drip.html", "w": 1640}]}, "x2": {"links": [{"t": "Automated emails", "u": "02-technext-email-automated-template.html", "w": 1640}, {"t": "WhatsApp drip", "u": "04-technext-whatsapp-marketing-drip.html", "w": 1640}]}, "n21": {"links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}, {"t": "Sample quotation (PDF)", "u": "pv/sample-quotation-S00173.pdf", "k": "pdf"}], "note": "The lead signs on the Odoo customer portal. This is the quotation from the sample that they would sign."}, "o3": {"title": "Sales order confirmed in Odoo", "links": [{"t": "CAS / CBA", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-cas"}, {"t": "EIS", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-eis"}, {"t": "Reports", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-auto"}, {"t": "Accounting firm", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#quote-partner"}, {"t": "Sample quotation (PDF)", "u": "pv/sample-quotation-S00173.pdf", "k": "pdf"}], "note": "Signing on the Odoo portal confirms the sales order. This is the quotation from the sample."}, "n22": {"links": [{"t": "Confirmation and next steps", "u": "https://technextmarketing.github.io/technext-booking-ai-quote-sample/#done-eis"}], "note": "The project itself runs inside Odoo. This is the confirmation page in the sample, where the lead sees what happens next."}};
+  var cv = document.getElementById('cv'); if (!cv) return;
+  var ICON_EYE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>';
+  var ICON_OUT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  Object.keys(PV).forEach(function(id){
+    var el = document.getElementById(id); if (!el) return;
+    var d = PV[id], first = d.links[0];
+    el.setAttribute('data-pv', ''); el.setAttribute('data-pv-url', first.open || first.u); el.setAttribute('data-pv-label', first.t);
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
+    var h = document.createElement('span'); h.className = 'pv-hint'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = ICON_EYE + 'Preview';
+    el.insertBefore(h, el.firstChild);
+  });
+  var pv = document.createElement('aside');
+  pv.className = 'pv'; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-modal', 'false'); pv.setAttribute('aria-labelledby', 'pvT');
+  pv.innerHTML = '<div class="pv-head"><p class="pv-k">Preview</p><h2 class="pv-t" id="pvT" tabindex="-1"></h2><p class="pv-u"></p>'
+    + '<div class="pv-act"><a class="pv-btn" target="_blank" rel="noopener">' + ICON_OUT + 'Open in new tab</a><button type="button" class="pv-x" aria-label="Close preview">' + ICON_X + '</button></div></div>'
+    + '<div class="pv-tabs" role="tablist" aria-label="Linked pages"></div><p class="pv-note"></p><div class="pv-body"></div>';
+  document.body.appendChild(pv);
+  var kk = pv.querySelector('.pv-k'), tT = pv.querySelector('.pv-t'), tU = pv.querySelector('.pv-u'), tA = pv.querySelector('.pv-btn'), tabs = pv.querySelector('.pv-tabs'),
+      note = pv.querySelector('.pv-note'), body = pv.querySelector('.pv-body'), cur = null, last = null;
+  function abs(u){ var a = document.createElement('a'); a.href = u; return a.href; }
+  function fit(){
+    var f = body.querySelector('iframe'); if (!f) return;
+    var w = +f.getAttribute('data-w') || 1280, bw = body.clientWidth, bh = body.clientHeight, s = Math.min(1, bw / w);
+    f.style.width = w + 'px'; f.style.height = Math.ceil(bh / s) + 'px'; f.style.transform = 'scale(' + s + ')';
+  }
+  function show(link){
+    var open = link.open || link.u;
+    tU.textContent = abs(open).replace(/^https?:\/\//, ''); tA.href = open;
+    [].forEach.call(tabs.children, function(b){ b.setAttribute('aria-selected', b._l === link ? 'true' : 'false'); });
+    body.innerHTML = '<div class="pv-load">Loading preview…</div>';
+    if (link.k === 'img'){
+      var box = document.createElement('div'); box.className = 'pv-img';
+      var im = new Image(); im.alt = link.t; im.src = link.u; im.onload = function(){ var l = body.querySelector('.pv-load'); if (l) l.remove(); };
+      box.appendChild(im); body.appendChild(box);
+    } else {
+      var f = document.createElement('iframe');
+      f.title = link.t; f.loading = 'lazy';
+      if (link.k !== 'pdf'){ f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); f.setAttribute('data-w', link.w || 1100); }
+      else { f.setAttribute('data-w', 900); }
+      f.src = link.u; f.onload = function(){ var l = body.querySelector('.pv-load'); if (l) l.remove(); };
+      body.appendChild(f); fit();
+    }
+  }
+  function open(id){
+    var d = PV[id]; if (!d) return close(true);
+    var card = document.getElementById(id);
+    if (cur && cur !== card) cur.classList.remove('pv-open');
+    cur = card; last = card; card.classList.add('pv-open');
+    var own = function(sel){ return [].filter.call(card.querySelectorAll(sel), function(n){ return n.closest('.nd') === card; })[0]; };
+    var h3 = own('h3'), k = own('.k'), kt = k ? k.textContent.replace(/\s+/g, ' ').trim().replace(/^Live version \u00b7 odoo$/i, 'Live version in Odoo') : '';
+    tT.textContent = d.title || (h3 ? h3.textContent.trim() : (kt || d.links[0].t));
+    kk.textContent = 'Preview' + (kt && (d.title || h3) ? ' \u00b7 ' + kt : '');
+    note.textContent = d.note || '';
+    tabs.innerHTML = '';
+    if (d.links.length > 1) d.links.forEach(function(l){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-tab'; b.setAttribute('role', 'tab');
+      b.textContent = l.t; b._l = l; b.addEventListener('click', function(){ show(l); }); tabs.appendChild(b);
+    });
+    var wasOn = pv.classList.contains('on');
+    pv.classList.add('on'); show(d.links[0]);
+    if (!wasOn) setTimeout(function(){ tT.focus({preventScroll:true}); }, 60);
+  }
+  function close(silent){
+    if (!pv.classList.contains('on')) return;
+    pv.classList.remove('on'); body.innerHTML = '';
+    if (cur) cur.classList.remove('pv-open');
+    var back = cur; cur = null;
+    if (!silent && back) back.focus({preventScroll:true});
+  }
+  // runs after the highlight handler: follow whatever card it selected
+  cv.addEventListener('click', function(e){
+    if (e.target.closest('a[href]')) return;
+    setTimeout(function(){ var s = cv.querySelector('.nd.is-sel'); if (s && PV[s.id]) open(s.id); else close(true); }, 0);
+  });
+  cv.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-pv')){ e.preventDefault(); e.target.click(); }
+  });
+  pv.querySelector('.pv-x').addEventListener('click', function(){
+    var c = cur; close(); if (c && c.classList.contains('is-sel')) c.click();  // also clear the highlight
+    if (c) c.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pv.classList.contains('on')){ var c = cur; close(); if (c) c.focus({preventScroll:true}); } });
+  window.addEventListener('resize', fit);
+})();
+/* preview:end */</script>
 <script>/* pan:start */
 (function(){
   var root = document.documentElement, cv = document.getElementById('cv'), hint;
